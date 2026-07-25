@@ -2,8 +2,15 @@ name: Keep API warm
 
 # Pings the API's DB-free /api/health endpoint on a schedule so a free-tier
 # host (e.g. Render) doesn't sleep and cold-start on a real shopper's request.
+# A sleeping API is the root cause of "newly added products 404 on the site":
+# when Vercel regenerates a product page and the API is asleep, the fetch times
+# out and the page caches a 404.
 #
-# Setup: in this repo, Settings → Secrets and variables → Actions → Variables,
+# NOTE: this file MUST live at the repository ROOT under .github/workflows/ or
+# GitHub Actions will not discover it (a copy nested inside a subfolder is
+# ignored).
+#
+# Setup: in this repo, Settings -> Secrets and variables -> Actions -> Variables,
 # add a repository variable named API_URL set to your API base, e.g.
 #   https://himalayan-mart-api.onrender.com
 # (no trailing slash, no /api).
