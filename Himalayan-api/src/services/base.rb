@@ -190,9 +190,16 @@ class App::Services::Base
 
   # Credentials, session tokens and permission blobs never belong in a
   # spreadsheet, whatever table the export runs against.
+  #
+  # razorpay_signature is in here because it is a credential, not a reference:
+  # it's the HMAC that proves a payment callback is genuine, so handing it out
+  # in a CSV that anyone with `orders: export` can download would let its holder
+  # forge a verified payment. The order/payment ids stay — accounts staff need
+  # those to reconcile against the Razorpay dashboard.
   EXPORT_BLOCKLIST = %i[
     encoded_password current_session_id reset_token reset_sent_at
     device_uuid tokens authorization permissions created_ip updated_ip
+    razorpay_signature
   ].freeze
 
   def export_columns

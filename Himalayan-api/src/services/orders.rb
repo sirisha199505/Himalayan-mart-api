@@ -1,6 +1,23 @@
 class App::Services::Orders < App::Services::Base
   def model; Order; end
 
+  # Fulfilment stages, in the order an order moves through them.
+  STATUSES = ['Processing', 'In Production', 'Out for Delivery', 'Delivered', 'Cancelled'].freeze
+
+  # Payment states. 'created' and 'failed' are abandoned Razorpay attempts;
+  # only 'paid' (and 'cod_pending' once collected) count as revenue.
+  PAYMENT_STATUSES = %w[paid cod_pending created failed].freeze
+
+  def list
+    return_success(filtered(base_ds).all.map(&:to_pos))
+  end
+
+  # Export honours the same filters, so "filter to Cancelled, then Export CSV"
+  # returns the cancelled orders rather than the whole table.
+  def export_ds
+    filtered(base_ds)
+  end
+
   def self.fields
     { save: [:code, :customer, :items, :total, :status, :date,
              :email, :phone, :address, :city, :state, :pincode,
@@ -18,6 +35,28 @@ class App::Services::Orders < App::Services::Base
   end
 
   private
+
+  def base_ds
+    model.order(Sequel.desc(:created_at))
+  end
+
+  # Unknown values are ignored rather than returning nothing, so a stale
+  # bookmark or a hand-edited query string degrades to "unfiltered" instead of
+  # an empty table the admin can't explain.
+  def filtered(ds)
+    status = qs[:status].to_s
+    ds = ds.where(status: status) if STATUSES.include?(status)
+
+    payment = qs[:payment_status].to_s
+    ds = ds.where(payment_status: payment) if PAYMENT_STATUSES.include?(payment)
+
+    if qs[:search].present?
+      term = "%#{qs[:search]}%"
+      ds = ds.where(Sequel.|(Sequel.ilike(:code, term), Sequel.ilike(:customer, term)))
+    end
+
+    ds
+  end
 
   def cod_collected_on_delivery?(data)
     data[:status].to_s.casecmp('Delivered').zero? &&
