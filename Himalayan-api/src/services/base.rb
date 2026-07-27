@@ -177,6 +177,54 @@ class App::Services::Base
     save(item)
   end
 
+  # --- CSV export -------------------------------------------------------------
+  # Reached only through the `export` permission (see Routes#guarded_crud), which
+  # is why Export is a real grant in the matrix and not a client-side button that
+  # dumps whatever the browser already fetched.
+
+  # Same rows the list endpoint serves, so an export can never reveal more than
+  # the screen it was launched from. Services with filtered lists override this.
+  def export_ds
+    model.order(Sequel.desc(:created_at))
+  end
+
+  # Credentials, session tokens and permission blobs never belong in a
+  # spreadsheet, whatever table the export runs against.
+  EXPORT_BLOCKLIST = %i[
+    encoded_password current_session_id reset_token reset_sent_at
+    device_uuid tokens authorization permissions created_ip updated_ip
+  ].freeze
+
+  def export_columns
+    model.columns - EXPORT_BLOCKLIST
+  end
+
+  def export_csv
+    cols = export_columns
+    csv = CSV.generate do |out|
+      out << cols.map(&:to_s)
+      export_ds.each { |row| out << cols.map { |c| csv_cell(row[c]) } }
+    end
+
+    name = "#{model.table_name}-#{Time.now.strftime('%Y%m%d-%H%M')}.csv"
+    r.halt(200, {
+      'Content-Type' => 'text/csv; charset=utf-8',
+      'Content-Disposition' => %(attachment; filename="#{name}")
+    }, csv)
+  end
+
+  def csv_cell(value)
+    case value
+    when nil          then ''
+    when Array, Hash  then JSON.generate(value)
+    when Time, DateTime then value.strftime('%Y-%m-%d %H:%M:%S')
+    else
+      # jsonb columns come back as JSONBHash/JSONBArray, which are Hash/Array
+      # subclasses and so already handled above; anything else stringifies.
+      value.to_s
+    end
+  end
+
   def offset
     ((qs[:page] || 1).to_i - 1) * page_size
   end

@@ -13,6 +13,24 @@ class App::Routes < Roda
     r.delete(Integer) {|id| klass[r, opts.merge(id: id)].delete } if only.include?('D')
   end
 
+  # Mount an entity's REST endpoints behind the permission catalogue.
+  #
+  # `key` is the module key from App::Permissions and the required action is
+  # derived from the HTTP verb (GET→view, POST→create, PUT→edit, DELETE→delete),
+  # so a single call gates the whole of CRUD. Export is matched first and gated
+  # separately because no verb implies it — it is a GET like any other read.
+  def guarded_crud(key, klass, r, only: 'CRUDL')
+    if App::Permissions.valid_action?(key, 'export')
+      r.get('export') do
+        permit!(key, 'export')
+        klass[r].export_csv
+      end
+    end
+
+    permit!(key)
+    do_crud(klass, r, only)
+  end
+
   route do |r|
     r.public
 
@@ -93,40 +111,65 @@ class App::Routes < Roda
       # Authentication required for all routes below
       auth_required!
 
-      # User profile routes (any authenticated staff member)
+      # User profile routes (any authenticated staff member). `me/info` also
+      # carries the caller's effective permissions, which is how the admin
+      # console learns what to render — the frontend never derives access from
+      # the role id it saw at login.
       r.on 'me' do
         r.get('info') { Users[r].info }
         r.put('update-password') { Users[r].update_password }
       end
 
-      # Staff routes — Super Admin OR Admin
+      # Everything below is the admin console. `staff_required!` is the coarse
+      # gate (active account, active role, at least one grant); `permit!` inside
+      # each branch is the real one, module by module and action by action.
       staff_required!
 
       begin
-        r.on('products')      { do_crud(Products, r) }
-        r.on('categories')    { do_crud(Categories, r) }
-        r.on('gallery')       { do_crud(GalleryItems, r) }
-        r.on('faqs')          { do_crud(Faqs, r) }
-        r.on('locations')     { do_crud(Locations, r) }
-        r.on('blogs')         { do_crud(Blogs, r) }
-        r.on('case-studies')  { do_crud(CaseStudies, r) }
-        r.on('stories')       { do_crud(Stories, r) }
-        r.on('collections')   { do_crud(Collections, r) }
-        r.on('seo')           { do_crud(Seos, r) }
-        r.on('leads')         { do_crud(Leads, r) }
-        r.on('orders')        { do_crud(Orders, r) }
-        r.on('customers')     { do_crud(Customers, r) }
-        r.get('analytics')    { Analytics[r].summary }
+        r.on('products')      { guarded_crud('products', Products, r) }
+        r.on('categories')    { guarded_crud('categories', Categories, r) }
+        r.on('gallery')       { guarded_crud('gallery', GalleryItems, r) }
+        r.on('faqs')          { guarded_crud('faqs', Faqs, r) }
+        r.on('locations')     { guarded_crud('locations', Locations, r) }
+        r.on('blogs')         { guarded_crud('blogs', Blogs, r) }
+        r.on('case-studies')  { guarded_crud('case-studies', CaseStudies, r) }
+        r.on('stories')       { guarded_crud('stories', Stories, r) }
+        r.on('collections')   { guarded_crud('collections', Collections, r) }
+        r.on('seo')           { guarded_crud('seo', Seos, r) }
+        r.on('leads')         { guarded_crud('leads', Leads, r) }
+        r.on('orders')        { guarded_crud('orders', Orders, r) }
+        r.on('customers')     { guarded_crud('customers', Customers, r) }
 
-        # User management — Super Admins fully; Admins over Admin accounts only.
-        # The per-record rules (no touching a Super Admin, no granting the Super
-        # Admin role) live in Services::Users, which has the record + payload.
+        # Stock lives on products, but "may edit stock" and "may edit the
+        # catalogue" are different jobs (a Warehouse Manager has the first and
+        # not the second). Its own endpoints make the `inventory` permission
+        # real and confine writes to the stock fields.
+        r.on 'inventory' do
+          r.get('export') { permit!('inventory', 'export'); Inventory[r].export_csv }
+          permit!('inventory')
+          r.get { Inventory[r].list }
+          r.put(Integer) { |id| Inventory[r, id: id].update }
+        end
+
+        r.get('analytics') do
+          permit!('dashboard', 'view')
+          Analytics[r].summary
+        end
+
+        # --- Administration: restricted modules, so `permit!` admits only a
+        # full-access role (Super Admin / Admin). No permission map can grant
+        # these, which is what keeps user management from being self-serve.
         r.on 'users' do
-          do_crud(Users, r)
+          guarded_crud('users', Users, r)
+        end
+
+        r.on 'roles' do
+          r.get('catalog') { permit!('roles', 'view'); Roles[r].catalog }
+          guarded_crud('roles', Roles, r)
         end
 
         r.on 'settings' do
-          super_admin_required!
+          permit!('settings')
           r.get { Settings[r].current }
           r.put { Settings[r].save_current }
         end
@@ -160,17 +203,44 @@ class App::Routes < Roda
     end
   end
 
-  # Any admin console user (Super Admin or Admin)
+  def forbidden!(message)
+    request.halt(
+      403,
+      { 'Content-Type' => 'application/json' },
+      { status: 'error', data: message }.to_json
+    )
+  end
+
+  # Coarse gate: an active account, holding an active role, that grants at least
+  # something. A user who has been deactivated never gets this far — CurrentUser
+  # only loads active accounts, so their existing token 401s on the next request.
   def staff_required!
     unless App.cu.user_obj&.staff?
-      request.halt(403, {'Content-Type' => 'application/json'},{ status: 'Forbidden!' }.to_json)
+      forbidden!('Your account has no admin access. Please contact an administrator.')
     end
   end
 
-  # Super Admin only (user management, settings)
+  # The real gate. `mod` is a module key from the permission catalogue; `action`
+  # defaults to whatever the HTTP verb implies. Restricted modules (users, roles,
+  # settings) are reachable only by a full-access role — see User#can?.
+  def permit!(mod, action = nil)
+    action ||= App::Permissions.action_for_method(request.request_method)
+    return if App.cu.user_obj&.can?(mod, action)
+
+    label = App::Permissions.module_for(mod)&.dig(:label) || mod
+    App.logger.warn(
+      "Forbidden: user #{App.cu.id.inspect} tried to #{action} #{mod} " \
+      "(#{request.request_method} #{request.path})"
+    )
+    forbidden!("You don't have permission to #{action} #{label}.")
+  end
+
+  # Super Admin only. Nothing routes through this any more — Super Admin and
+  # Admin are deliberately identical — but it stays available for a future rule
+  # that genuinely must separate the two.
   def super_admin_required!
     unless App.cu.user_obj&.super_admin?
-      request.halt(403, {'Content-Type' => 'application/json'},{ status: 'Forbidden! Super Admin access required.' }.to_json)
+      forbidden!('Super Admin access required.')
     end
   end
 end
