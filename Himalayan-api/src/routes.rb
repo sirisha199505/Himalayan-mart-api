@@ -104,6 +104,10 @@ class App::Routes < Roda
         r.on('gallery')   { r.get { GalleryItems[r].public_list } }
         r.on('faqs')      { r.get { Faqs[r].public_list } }
         r.on('locations') { r.get { Locations[r].public_list } }
+        # Page titles/descriptions for the storefront's <head>. Without this the
+        # SEO admin screen writes rows nothing can read — the storefront is
+        # anonymous, so it can't reach the authenticated /api/seo.
+        r.on('seo')       { r.get { Seos[r].public_list } }
         # Storefront enquiry submissions (Enquire Now / consultation / contact).
         r.on('leads')     { r.post { Leads[r].public_create } }
       end
@@ -135,7 +139,10 @@ class App::Routes < Roda
         r.on('case-studies')  { guarded_crud('case-studies', CaseStudies, r) }
         r.on('stories')       { guarded_crud('stories', Stories, r) }
         r.on('collections')   { guarded_crud('collections', Collections, r) }
-        r.on('seo')           { guarded_crud('seo', Seos, r) }
+        r.on 'seo' do
+          r.get('pages') { permit!('seo', 'view'); Seos[r].pages }
+          guarded_crud('seo', Seos, r)
+        end
         r.on('leads')         { guarded_crud('leads', Leads, r) }
         r.on('orders')        { guarded_crud('orders', Orders, r) }
         r.on('customers')     { guarded_crud('customers', Customers, r) }
