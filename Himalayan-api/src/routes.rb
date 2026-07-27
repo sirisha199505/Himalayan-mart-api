@@ -118,9 +118,10 @@ class App::Routes < Roda
         r.on('customers')     { do_crud(Customers, r) }
         r.get('analytics')    { Analytics[r].summary }
 
-        # Super Admin only
+        # User management — Super Admins fully; Admins over Admin accounts only.
+        # The per-record rules (no touching a Super Admin, no granting the Super
+        # Admin role) live in Services::Users, which has the record + payload.
         r.on 'users' do
-          super_admin_required!
           do_crud(Users, r)
         end
 
