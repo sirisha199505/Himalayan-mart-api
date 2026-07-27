@@ -177,6 +177,24 @@ class App::Services::Base
     save(item)
   end
 
+  # Label/value rows — product Specifications, case-study Key Figures. A row
+  # missing either half renders as a blank line in the table, so drop it. The
+  # admin form already filters, but this is the boundary that has to hold: a
+  # direct API call shouldn't be able to plant an empty row on a product page.
+  def clean_pairs(rows)
+    return [] unless rows.is_a?(Array)
+
+    rows.filter_map do |row|
+      next unless row.is_a?(Hash)
+
+      label = (row['label'] || row[:label]).to_s.strip
+      value = (row['value'] || row[:value]).to_s.strip
+      next if label.empty? || value.empty?
+
+      { 'label' => label, 'value' => value }
+    end
+  end
+
   # --- CSV export -------------------------------------------------------------
   # Reached only through the `export` permission (see Routes#guarded_crud), which
   # is why Export is a real grant in the matrix and not a client-side button that

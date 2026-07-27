@@ -10,7 +10,23 @@ class App::Services::Products < App::Services::Base
     filtered(model.where(active: true).order(Sequel.desc(:created_at)))
   end
 
+  def create
+    obj = model.new(with_clean_specs(data_for(:save)))
+    save(obj)
+  end
+
+  def update(data = nil)
+    data ||= data_for(:save)
+    super(with_clean_specs(data))
+  end
+
   private
+
+  def with_clean_specs(data)
+    return data unless data.key?(:specs)
+
+    data.merge(specs: Sequel.pg_jsonb(clean_pairs(data[:specs])))
+  end
 
   def filtered(ds)
     ds = ds.where(Sequel.ilike(:name, "%#{qs[:search]}%")) if qs[:search].present?
