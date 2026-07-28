@@ -58,6 +58,10 @@ module App
 
       # Configure AWS with environment variables
       setup_aws_config
+
+      # Point the Mail gem at the configured SMTP provider. Logs a warning and
+      # leaves email disabled when SMTP_ADDRESS is unset.
+      App::Mailer.configure!
     end
 
     def connect_to_database

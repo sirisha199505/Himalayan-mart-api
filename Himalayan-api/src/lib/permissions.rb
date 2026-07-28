@@ -43,6 +43,7 @@ module App
       { key: 'blogs',        label: 'Blogs',        group: 'Content', actions: CRUD },
       { key: 'case-studies', label: 'Case Studies', group: 'Content', actions: CRUD },
       { key: 'stories',      label: 'Stories',      group: 'Content', actions: CRUD },
+      { key: 'testimonials', label: 'Testimonials', group: 'Content', actions: CRUD },
       { key: 'locations',    label: 'Locations',    group: 'Content', actions: CRUD },
       { key: 'seo',          label: 'SEO',          group: 'Content', actions: CRUD },
       { key: 'leads',        label: 'Leads',        group: 'Commerce', actions: CRUD_EX },

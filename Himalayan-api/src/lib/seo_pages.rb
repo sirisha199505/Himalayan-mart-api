@@ -20,6 +20,7 @@ module App
       { path: '/blog',          label: 'Blog',         group: 'Content' },
       { path: '/stories',       label: 'Stories',      group: 'Content' },
       { path: '/faq',           label: 'FAQ',          group: 'Content' },
+      { path: '/testimonials',  label: 'Testimonials', group: 'Content' },
       { path: '/contact',       label: 'Contact',      group: 'Main' }
     ].freeze
 

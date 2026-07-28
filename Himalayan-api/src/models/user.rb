@@ -117,28 +117,20 @@ class App::Models::User < Sequel::Model
     user_name = self.full_name
     reset_url = "#{base_url}/reset_password?token=#{CGI.escape(reset_token)}"
 
-    mail = Mail.new do
-      from    ENV.fetch('EMAIL_FROM', 'noreply@example.com')
-      to      user_email
-      subject 'Reset your password'
-      html_part do
-        content_type 'text/html; charset=UTF-8'
-        body <<-HTML
-          <html>
-          <body>
-            <h1>Reset your password</h1>
-            <p>Hello #{user_name},</p>
-            <p>We received a request to reset your password. Click the link below to reset your password:</p>
-            <p><a href="#{reset_url}">Reset your password</a></p>
-            <p>If you did not request a password reset, please ignore this email.</p>
-            <p>Thank you,<br/>Support Team</p>
-          </body>
-          </html>
-        HTML
-      end
-    end
+    body = <<-HTML
+      <html>
+      <body>
+        <h1>Reset your password</h1>
+        <p>Hello #{user_name},</p>
+        <p>We received a request to reset your password. Click the link below to reset your password:</p>
+        <p><a href="#{reset_url}">Reset your password</a></p>
+        <p>If you did not request a password reset, please ignore this email.</p>
+        <p>Thank you,<br/>Support Team</p>
+      </body>
+      </html>
+    HTML
 
-    mail.deliver!
+    App::Mailer.deliver(to: user_email, subject: 'Reset your password', html: body)
   end
 
   def as_pos

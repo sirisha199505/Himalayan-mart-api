@@ -110,6 +110,12 @@ class App::Routes < Roda
         r.on('seo')       { r.get { Seos[r].public_list } }
         # Storefront enquiry submissions (Enquire Now / consultation / contact).
         r.on('leads')     { r.post { Leads[r].public_create } }
+        # Testimonials: read the approved ones, or write your own (which lands
+        # unapproved and waits for an admin).
+        r.on 'testimonials' do
+          r.get  { Testimonials[r].public_list }
+          r.post { Testimonials[r].public_create }
+        end
       end
 
       # Authentication required for all routes below
@@ -138,6 +144,7 @@ class App::Routes < Roda
         r.on('blogs')         { guarded_crud('blogs', Blogs, r) }
         r.on('case-studies')  { guarded_crud('case-studies', CaseStudies, r) }
         r.on('stories')       { guarded_crud('stories', Stories, r) }
+        r.on('testimonials')  { guarded_crud('testimonials', Testimonials, r) }
         r.on('collections')   { guarded_crud('collections', Collections, r) }
         r.on 'seo' do
           r.get('pages') { permit!('seo', 'view'); Seos[r].pages }

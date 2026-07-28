@@ -254,15 +254,7 @@ class App::Services::Checkout < App::Services::Base
   end
 
   def deliver_mail(to_addr, subject_line, html_body)
-    Mail.new do
-      from    ENV.fetch('EMAIL_FROM', 'noreply@himalayanfurnituremart.in')
-      to      to_addr
-      subject subject_line
-      html_part do
-        content_type 'text/html; charset=UTF-8'
-        body html_body
-      end
-    end.deliver!
+    App::Mailer.deliver(to: to_addr, subject: subject_line, html: html_body)
   end
 
   def payment_label(order)
