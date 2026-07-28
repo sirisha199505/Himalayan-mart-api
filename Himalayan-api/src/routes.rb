@@ -72,6 +72,13 @@ class App::Routes < Roda
         r.post('verify')       { Checkout[r].verify }
         r.post('cod')          { Checkout[r].place_cod }
         r.get('order')         { Checkout[r].show }
+        # Where HDFC SmartGateway sends the customer's browser after payment.
+        # Both verbs: the bank may redirect with a GET or post the result back
+        # as a form, and which one varies by merchant configuration.
+        r.on('return') do
+          r.get  { Checkout[r].payment_return }
+          r.post { Checkout[r].payment_return }
+        end
       end
 
       # Public storefront reads (no auth). GET-only, active-only.

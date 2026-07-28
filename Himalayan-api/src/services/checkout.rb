@@ -1,11 +1,21 @@
 require 'openssl'
 require 'securerandom'
 
-# Public (guest) checkout + Razorpay payment.
+# Public (guest) checkout + online payment.
 #
 # Security: the browser never sets the payable amount. Every order is priced
-# on the server from the DB `products` table by slug. Razorpay amounts are in
-# paise; we also keep a rupee `total` for the admin view.
+# on the server from the DB `products` table by slug, and after payment the
+# amount the gateway reports is checked back against that price before the
+# order is marked paid.
+#
+# Two online gateways are supported, selected by PAYMENT_GATEWAY:
+#
+#   hdfc      HDFC SmartGateway — a REDIRECT checkout. The customer leaves the
+#             site, pays on HDFC's page and is sent back to /checkout/return.
+#             Because the browser may never come back, `show` re-checks status
+#             with the bank rather than trusting what the redirect said.
+#   razorpay  The original modal checkout. Kept so the switch is reversible
+#             with an env var if HDFC onboarding stalls.
 class App::Services::Checkout < App::Services::Base
   RAZORPAY_BASE = 'https://api.razorpay.com/v1'.freeze
 
@@ -16,8 +26,141 @@ class App::Services::Checkout < App::Services::Base
     line_items, total = price_items!  # total in rupees
     amount = total * 100              # paise
 
+    case App.payment_gateway
+    when 'hdfc'     then create_hdfc_order(cust, line_items, total, amount)
+    when 'razorpay' then create_razorpay_order(cust, line_items, total, amount)
+    else
+      return_errors!('Online payment is not configured. Please choose Cash on Delivery.', 503)
+    end
+  end
+
+  # ── HDFC SmartGateway ────────────────────────────────────────────────────
+
+  # Register the order with HDFC and hand the browser a URL to redirect to.
+  # Nothing is "paid" here — payment happens off-site.
+  def create_hdfc_order(cust, line_items, total, amount)
+    unless App::Gateways::HdfcSmartGateway.configured?
+      return_errors!('Online payment is not configured. Please choose Cash on Delivery.', 503)
+    end
+
     order = build_order(cust, line_items, total, amount,
-                        payment_method: 'razorpay', payment_status: 'created')
+                        payment_method: 'hdfc', payment_status: 'created',
+                        gateway: 'hdfc')
+    return_errors!(order.errors, 400) unless order.save
+    code = gen_code(order.id)
+    # The order code is our reference AND HDFC's — one id to trace through
+    # their dashboard, our admin and the logs.
+    order.update(code: code, gateway_order_id: code)
+
+    gw = App::Gateways::HdfcSmartGateway.new
+    begin
+      session = gw.create_session(order: order, return_url: hdfc_return_url)
+    rescue App::Gateways::HdfcSmartGateway::ConfigError => e
+      order.update(payment_status: 'failed', gateway_status: 'SESSION_FAILED')
+      App.logger.error("[hdfc] session for #{order.code}: #{e.message}")
+      return_errors!('Could not reach the payment gateway. Please try again, or choose Cash on Delivery.', 502)
+    end
+
+    order.update(gateway_payload: Sequel.pg_jsonb('session' => session[:raw]))
+
+    return_success(
+      gateway:     'hdfc',
+      order_code:  order.code,
+      token:       order_token(order.code),
+      payment_url: session[:payment_url],
+      amount:      total,
+      currency:    order.currency || 'INR',
+      # Surfaced so the checkout page can say "test mode" out loud rather than
+      # letting a UAT gateway pass for a live one.
+      test_mode:   gw.uat?
+    )
+  end
+
+  # GET/POST /api/checkout/return — where HDFC sends the customer's browser
+  # after payment. Verifies provenance, then asks HDFC directly what happened,
+  # then bounces the customer to the storefront's confirmation page.
+  #
+  # Never renders JSON: a human is looking at this URL.
+  def payment_return
+    incoming = qs.to_h  # HDFC posts form fields / query params, not our {data:…}
+    code = (incoming['order_id'] || incoming['orderId']).to_s
+    order = code.empty? ? nil : Order.first(code: code)
+
+    unless order
+      App.logger.error("[hdfc] return for unknown order #{code.inspect}")
+      request.redirect("#{App.storefront_url}/checkout/success?status=unknown")
+    end
+
+    gw = App::Gateways::HdfcSmartGateway.new
+    signature_ok = gw.verify_signature(incoming)
+    App.logger.warn("[hdfc] return signature FAILED for #{order.code}") unless signature_ok
+
+    reconcile!(order, gw)
+
+    request.redirect(
+      "#{App.storefront_url}/checkout/success" \
+      "?code=#{CGI.escape(order.code)}&token=#{CGI.escape(order_token(order.code))}"
+    )
+  end
+
+  # Ask HDFC what happened and apply it. This — not the redirect, and not the
+  # browser — is what marks an order paid.
+  #
+  # Idempotent: safe to call on every status poll, and it will not re-send
+  # confirmation emails for an order that was already paid.
+  def reconcile!(order, gw = nil)
+    gw ||= App::Gateways::HdfcSmartGateway.new
+    body = gw.order_status(order.code)
+    return order if body.nil?
+
+    was_paid = order.payment_status == 'paid'
+    attrs = {
+      gateway_status: body['status'].to_s.upcase,
+      gateway_payload: Sequel.pg_jsonb(body),
+      payment_verified_at: Time.now
+    }
+    txn = body['txn_id'] || body['txn_uuid'] || body['transaction_id']
+    attrs[:gateway_payment_id] = txn if txn
+
+    if gw.charged?(body)
+      if amount_matches?(order, body)
+        attrs[:payment_status] = 'paid'
+        attrs[:status] = 'Processing'
+      else
+        # Paid, but not the amount we priced. Never auto-fulfil this — it is
+        # either a tampered request or a pricing bug, and both need a human.
+        App.logger.error(
+          "[hdfc] AMOUNT MISMATCH on #{order.code}: gateway=#{body['amount'].inspect} expected=#{order.total}"
+        )
+        attrs[:payment_status] = 'review'
+        attrs[:status] = 'On Hold'
+      end
+    elsif gw.pending?(body)
+      attrs[:payment_status] = 'pending'
+    else
+      attrs[:payment_status] = 'failed'
+      # Otherwise a declined payment sits in the admin list looking like work
+      # in progress. Nothing was collected, so there is nothing to fulfil.
+      attrs[:status] = 'Cancelled'
+    end
+
+    order.update(attrs)
+
+    # Only on the transition into paid, so a refresh doesn't email twice.
+    if !was_paid && order.payment_status == 'paid'
+      upsert_customer(order)
+      send_order_emails(order)
+    end
+
+    order
+  end
+
+  # ── Razorpay (legacy, kept for rollback) ─────────────────────────────────
+
+  def create_razorpay_order(cust, line_items, total, amount)
+    order = build_order(cust, line_items, total, amount,
+                        payment_method: 'razorpay', payment_status: 'created',
+                        gateway: 'razorpay')
     return_errors!(order.errors, 400) unless order.save
     order.update(code: gen_code(order.id))
 
@@ -33,7 +176,7 @@ class App::Services::Checkout < App::Services::Base
       return_errors!(msg, 502)
     end
 
-    order.update(razorpay_order_id: body['id'])
+    order.update(razorpay_order_id: body['id'], gateway_order_id: body['id'])
 
     return_success(
       order_code: order.code,
@@ -69,7 +212,9 @@ class App::Services::Checkout < App::Services::Base
     end
 
     order.update(payment_status: 'paid', status: 'Processing',
-                 razorpay_payment_id: payment_id, razorpay_signature: signature)
+                 razorpay_payment_id: payment_id, razorpay_signature: signature,
+                 gateway_payment_id: payment_id, gateway_signature: signature,
+                 payment_verified_at: Time.now)
     upsert_customer(order)
     send_order_emails(order)
 
@@ -87,6 +232,19 @@ class App::Services::Checkout < App::Services::Base
     unless Rack::Utils.secure_compare(order_token(code), token)
       return_errors!('Invalid or missing order token', 403)
     end
+
+    # A redirect checkout can strand an order: the customer pays, then closes
+    # the tab before HDFC's redirect fires, so nothing ever told us. Whenever
+    # the confirmation page asks about an unsettled HDFC order, re-check with
+    # the bank instead of reporting our own stale guess.
+    if order.gateway == 'hdfc' && %w[created pending].include?(order.payment_status.to_s)
+      begin
+        reconcile!(order)
+      rescue => e
+        App.logger.error("[hdfc] status refresh for #{order.code} failed: #{e.message}")
+      end
+    end
+
     return_success(public_order(order))
   end
 
@@ -98,7 +256,7 @@ class App::Services::Checkout < App::Services::Base
 
     order = build_order(cust, line_items, total, amount,
                         payment_method: 'cod', payment_status: 'cod_pending',
-                        status: 'Processing')
+                        status: 'Processing', gateway: 'cod')
     return_errors!(order.errors, 400) unless order.save
     order.update(code: gen_code(order.id))
     upsert_customer(order)
@@ -115,6 +273,24 @@ class App::Services::Checkout < App::Services::Base
     OpenSSL::HMAC.hexdigest('SHA256', ENV['JWT_SECRET'].to_s, "order:#{code}")
   end
 
+  # Where HDFC sends the customer back to. This is an API URL, not a storefront
+  # one — the signature has to be checked server-side before anyone sees a
+  # confirmation page. HDFC generally requires it to be whitelisted, so it must
+  # match what the bank has on file exactly.
+  def hdfc_return_url
+    "#{App.api_public_url}/api/checkout/return"
+  end
+
+  # Does the amount the gateway says it collected match what we priced?
+  #
+  # HDFC reports rupees as a number ("54990.00"); our `total` is an integer
+  # rupee value. Compared in paise to sidestep float equality.
+  def amount_matches?(order, body)
+    charged = (body['amount'].to_f * 100).round
+    expected = (order.total.to_f * 100).round
+    charged == expected
+  end
+
   # Whitelisted, buyer-facing view of an order.
   def public_order(o)
     li = o.line_items
@@ -122,6 +298,7 @@ class App::Services::Checkout < App::Services::Base
     {
       code: o.code, status: o.status, date: o.date,
       payment_method: o.payment_method, payment_status: o.payment_status,
+      gateway: o.gateway, gateway_status: o.gateway_status,
       total: o.total, amount: o.amount, currency: o.currency, items: o.items,
       line_items: li,
       customer: {
