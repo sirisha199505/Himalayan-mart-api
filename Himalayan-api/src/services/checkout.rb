@@ -437,9 +437,38 @@ class App::Services::Checkout < App::Services::Base
   def payment_label(order)
     case order.payment_method
     when 'cod'      then 'Cash on Delivery'
+    when 'hdfc'     then 'Paid Online (HDFC)'
     when 'razorpay' then 'Paid Online (Razorpay)'
     else order.payment_method.to_s
     end
+  end
+
+  # Buyer-facing wording for the payment state. The raw column values
+  # ('cod_pending', 'created') are internal and were leaking into receipts.
+  def payment_state_label(order)
+    case order.payment_status
+    when 'paid'        then 'Paid'
+    when 'cod_pending' then 'Payable on delivery'
+    when 'pending'     then 'Payment processing'
+    when 'created'     then 'Awaiting payment'
+    when 'review'      then 'Under review'
+    when 'failed'      then 'Payment failed'
+    else order.payment_status.to_s
+    end
+  end
+
+  # Indian digit grouping: ₹1,40,970 rather than ₹140,970.
+  def rupees(value)
+    digits = value.to_i.abs.to_s
+    grouped =
+      if digits.length <= 3
+        digits
+      else
+        last3 = digits[-3..]
+        rest  = digits[0..-4]
+        rest.reverse.scan(/\d{1,2}/).join(',').reverse + ',' + last3
+      end
+    "&#8377;#{'-' if value.to_i.negative?}#{grouped}"
   end
 
   # Shared items table + total + delivery block, used in both emails.
@@ -450,47 +479,112 @@ class App::Services::Checkout < App::Services::Base
       it    = it.transform_keys(&:to_s)
       qty   = it['qty'].to_i
       price = it['price'].to_i
-      "<tr><td style='padding:6px 0;'>#{it['name']} &times; #{qty}</td>" \
-      "<td style='padding:6px 0;text-align:right;'>&#8377;#{price * qty}</td></tr>"
+      "<tr><td style='padding:8px 0;border-bottom:1px solid #{RULE};'>#{it['name']}" \
+      "<span style='color:#{MUTED};'> &times; #{qty}</span></td>" \
+      "<td style='padding:8px 0;border-bottom:1px solid #{RULE};text-align:right;white-space:nowrap;'>" \
+      "#{rupees(price * qty)}</td></tr>"
     end.join
     address = [order.address, order.city, order.state, order.pincode]
               .map { |x| x.to_s.strip }.reject(&:empty?).join(', ')
     <<-HTML
-      <table style="width:100%;border-collapse:collapse;font-size:14px;color:#1c2b2e;">
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0"
+             style="border-collapse:collapse;font-size:14px;color:#{CHARCOAL};">
         #{rows}
         <tr>
-          <td style="padding:10px 0 0;border-top:1px solid #e4dfd4;font-weight:bold;">Total</td>
-          <td style="padding:10px 0 0;border-top:1px solid #e4dfd4;text-align:right;font-weight:bold;">&#8377;#{order.total}</td>
+          <td style="padding:12px 0 0;font-weight:bold;font-size:15px;">Total</td>
+          <td style="padding:12px 0 0;text-align:right;font-weight:bold;font-size:15px;color:#{BRAND};white-space:nowrap;">
+            #{rupees(order.total)}
+          </td>
         </tr>
       </table>
-      <p style="font-size:14px;color:#47585b;line-height:1.6;">
-        <strong>Payment:</strong> #{payment_label(order)} (#{order.payment_status})<br/>
-        <strong>Deliver to:</strong> #{order.customer}, #{order.phone}<br/>
+      <p style="margin:18px 0 0;font-size:14px;color:#{MUTED};line-height:1.7;">
+        <strong style="color:#{CHARCOAL};">Payment:</strong> #{payment_label(order)} — #{payment_state_label(order)}<br/>
+        <strong style="color:#{CHARCOAL};">Deliver to:</strong> #{order.customer}, #{order.phone}<br/>
         #{address}
       </p>
     HTML
   end
 
-  def customer_email_html(order)
+  # Brand colours, matching the storefront (tailwind `brand` / `charcoal`).
+  BRAND    = '#c54a11'.freeze
+  CHARCOAL = '#1c2b2e'.freeze
+  MUTED    = '#6b7b7e'.freeze
+  RULE     = '#e4dfd4'.freeze
+
+  # The masthead. This reproduces the site's wordmark in HTML rather than
+  # linking an image on purpose: Gmail and Outlook block remote images until
+  # the reader clicks "display images", so an image logo shows as a broken box
+  # on first open — exactly the moment the receipt needs to look legitimate.
+  def email_header
     <<-HTML
-      <html><body style="font-family:Arial,Helvetica,sans-serif;color:#1c2b2e;max-width:560px;">
-        <h2 style="color:#2e6e6a;">Thank you for your order!</h2>
-        <p>Hi #{order.customer}, we've received your order <strong>#{order.code}</strong>. Here are the details:</p>
-        #{order_summary_html(order)}
-        <p style="font-size:14px;color:#47585b;">We'll keep you updated as your order is processed. Questions? Just reply to this email.</p>
-        <p style="font-size:13px;color:#8a8a8a;">Himalayan Furniture Mart</p>
+      <tr><td style="padding:28px 32px 20px;border-bottom:1px solid #{RULE};">
+        <div style="font-family:Georgia,'Times New Roman',serif;font-size:24px;font-weight:bold;letter-spacing:-0.4px;">
+          <span style="color:#{BRAND};">Himalayan</span>
+          <span style="color:#{CHARCOAL};">Furniture</span>
+        </div>
+        <div style="margin-top:3px;font-size:10px;font-weight:bold;letter-spacing:5px;color:#{MUTED};text-transform:uppercase;">
+          Mart
+        </div>
+      </td></tr>
+    HTML
+  end
+
+  def email_footer
+    s = Setting.first
+    store = s&.store_name.to_s.strip
+    store = 'Himalayan Furniture Mart' if store.empty?
+    bits = [s&.phone, s&.email].map { |x| x.to_s.strip }.reject(&:empty?)
+
+    <<-HTML
+      <tr><td style="padding:20px 32px 28px;border-top:1px solid #{RULE};font-size:12px;color:#{MUTED};line-height:1.7;">
+        <strong style="color:#{CHARCOAL};">#{store}</strong><br/>
+        #{bits.join(' &nbsp;·&nbsp; ')}
+      </td></tr>
+    HTML
+  end
+
+  # Shared shell. Tables and inline styles, not divs and classes — Outlook
+  # still renders mail with Word's engine and drops most modern CSS.
+  def email_layout(inner)
+    <<-HTML
+      <html><body style="margin:0;padding:0;background:#f6f4ef;">
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f6f4ef;padding:24px 12px;">
+          <tr><td align="center">
+            <table role="presentation" width="100%" cellpadding="0" cellspacing="0"
+                   style="max-width:560px;background:#ffffff;border:1px solid #{RULE};border-radius:12px;
+                          font-family:Arial,Helvetica,sans-serif;color:#{CHARCOAL};">
+              #{email_header}
+              <tr><td style="padding:24px 32px;">#{inner}</td></tr>
+              #{email_footer}
+            </table>
+          </td></tr>
+        </table>
       </body></html>
     HTML
   end
 
+  def customer_email_html(order)
+    email_layout(<<-HTML)
+      <h1 style="margin:0 0 6px;font-size:20px;color:#{CHARCOAL};">Thank you for your order!</h1>
+      <p style="margin:0 0 18px;font-size:14px;line-height:1.6;color:#{MUTED};">
+        Hi #{order.customer}, we've received your order
+        <strong style="color:#{CHARCOAL};">#{order.code}</strong>. Here are the details:
+      </p>
+      #{order_summary_html(order)}
+      <p style="margin:20px 0 0;font-size:14px;line-height:1.6;color:#{MUTED};">
+        We'll keep you updated as your order is processed. Questions? Just reply to this email.
+      </p>
+    HTML
+  end
+
   def owner_email_html(order)
-    <<-HTML
-      <html><body style="font-family:Arial,Helvetica,sans-serif;color:#1c2b2e;max-width:560px;">
-        <h2 style="color:#2e6e6a;">New order received — #{order.code}</h2>
-        <p>A new order has been placed by <strong>#{order.customer}</strong> (#{order.email}, #{order.phone}).</p>
-        #{order_summary_html(order)}
-        <p style="font-size:13px;color:#8a8a8a;">Automated notification from your store.</p>
-      </body></html>
+    email_layout(<<-HTML)
+      <h1 style="margin:0 0 6px;font-size:20px;color:#{CHARCOAL};">New order — #{order.code}</h1>
+      <p style="margin:0 0 18px;font-size:14px;line-height:1.6;color:#{MUTED};">
+        Placed by <strong style="color:#{CHARCOAL};">#{order.customer}</strong><br/>
+        #{[order.email, order.phone].map(&:to_s).reject(&:empty?).join(' &nbsp;·&nbsp; ')}
+      </p>
+      #{order_summary_html(order)}
     HTML
   end
 end
