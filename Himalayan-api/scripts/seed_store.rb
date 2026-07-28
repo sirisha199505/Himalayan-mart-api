@@ -165,7 +165,7 @@ M::Setting.create(
   store_name: 'Himalayan Furniture Mart',
   tagline: 'Crafted For Beautiful Living',
   phone: '+91 90000 00000',
-  email: 'hello@himalayanfurnituremart.in',
+  email: 'himalayanfurnituremart@gmail.com',
   whatsapp: '+919000000000',
   instagram: 'https://instagram.com/himalayanfurnituremart',
   facebook: 'https://facebook.com/himalayanfurnituremart',
