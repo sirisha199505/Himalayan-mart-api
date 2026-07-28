@@ -42,15 +42,15 @@ Sequel.migration do
       { name: 'Priya Menon', role: 'Interior Designer', location: 'Chennai', rating: 5,
         quote: 'My clients keep asking where the furniture is from. Consistent finishes, ' \
                'on-time delivery and a team that actually picks up the phone.' },
-      { name: 'Vikram Singh', role: 'Homeowner', location: 'Delhi NCR', rating: 5,
-        quote: 'Bought a king bed and two wardrobes. Solid build, clean lines, and the ' \
-               'assembly was done in a single afternoon without a scratch on the floor.' },
-      { name: 'Sneha Patel', role: 'Homeowner', location: 'Mumbai', rating: 5,
-        quote: 'The dining set is the centrepiece of our home now. Worth every rupee, and the ' \
-               'after-sales follow-up was a genuinely pleasant surprise.' },
-      { name: 'Arun Nair', role: 'Business Owner', location: 'Kochi', rating: 5,
-        quote: 'Kitted out our new office in three weeks start to finish. Clear quotes, no ' \
-               'hidden costs, and the ergonomic chairs have been a hit with the whole team.' }
+      { name: 'Vikram Singh', role: 'Homeowner', location: 'Pune', rating: 5,
+        quote: 'The Kashmir bed with hydraulic storage is a masterpiece. Solid, silent and ' \
+               'beautiful. Delivery across the country was smooth and on time.' },
+      { name: 'Sneha Iyer', role: 'Apartment Owner', location: 'Mumbai', rating: 5,
+        quote: 'Perfect for our compact apartment. The Aria dining set and nesting tables look ' \
+               'custom-made for our space. Outstanding value.' },
+      { name: 'Arjun Nair', role: 'Startup Founder', location: 'Hyderabad', rating: 5,
+        quote: 'From consultation to installation, a premium experience end to end. Our whole ' \
+               'team loves the new ergonomic chairs and desks.' }
     ]
 
     seed.each_with_index do |t, i|
