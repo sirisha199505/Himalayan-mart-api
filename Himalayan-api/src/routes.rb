@@ -66,19 +66,10 @@ class App::Routes < Roda
       # Public store settings for the storefront (whitelisted, no auth)
       r.get('store-info') { Settings[r].public_info }
 
-      # Public guest checkout + Razorpay payment (no auth — storefront shoppers)
+      # Public guest checkout — Cash on Delivery only (no auth — storefront shoppers)
       r.on 'checkout' do
-        r.post('create-order') { Checkout[r].create_order }
-        r.post('verify')       { Checkout[r].verify }
-        r.post('cod')          { Checkout[r].place_cod }
-        r.get('order')         { Checkout[r].show }
-        # Where HDFC SmartGateway sends the customer's browser after payment.
-        # Both verbs: the bank may redirect with a GET or post the result back
-        # as a form, and which one varies by merchant configuration.
-        r.on('return') do
-          r.get  { Checkout[r].payment_return }
-          r.post { Checkout[r].payment_return }
-        end
+        r.post('cod')  { Checkout[r].place_cod }
+        r.get('order') { Checkout[r].show }
       end
 
       # Public storefront reads (no auth). GET-only, active-only.

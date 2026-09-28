@@ -34,6 +34,15 @@ class App::Services::Leads < App::Services::Base
       end
     end
 
+    # Newsletter rows carry no phone; every other enquiry form asks for one.
+    unless data[:product] == NEWSLETTER_PRODUCT
+      phone = data[:phone].to_s.strip
+      unless phone.match?(MOBILE_RE)
+        return_errors!({ phone: 'Enter a valid 10-digit mobile number' }, 400)
+      end
+      data[:phone] = phone
+    end
+
     obj = model.new(data)
     obj.status = 'New'
     obj.active = true

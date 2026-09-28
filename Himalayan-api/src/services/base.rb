@@ -1,5 +1,8 @@
 
 class App::Services::Base
+  # Indian mobile: exactly 10 digits, starting 6–9. Same rule as the storefront.
+  MOBILE_RE = /\A[6-9]\d{9}\z/
+
   attr_reader :request
 
   include App::Models

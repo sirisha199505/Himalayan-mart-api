@@ -52,7 +52,8 @@ class App::Services::Orders < App::Services::Base
 
     if qs[:search].present?
       term = "%#{qs[:search]}%"
-      ds = ds.where(Sequel.|(Sequel.ilike(:code, term), Sequel.ilike(:customer, term)))
+      ds = ds.where(Sequel.|(Sequel.ilike(:code, term), Sequel.ilike(:customer, term),
+                             Sequel.ilike(:phone, term)))
     end
 
     ds

@@ -27,34 +27,6 @@ module App
       ENV.fetch('DB_URL') { raise "DB_URL environment variable is required" }
     end
 
-    # Which online gateway the storefront checkout uses. 'hdfc' is the live
-    # choice; 'razorpay' stays selectable so the switch is reversible with an
-    # env var rather than a deploy. Anything else disables online payment and
-    # leaves Cash on Delivery.
-    def payment_gateway
-      (ENV['PAYMENT_GATEWAY'] || 'hdfc').to_s.strip.downcase
-    end
-
-    # This API's own public origin — HDFC redirects the customer's browser back
-    # to it, so it must be the externally reachable URL, not localhost.
-    def api_public_url
-      (ENV['API_PUBLIC_URL'] || 'http://localhost:9292').to_s.chomp('/')
-    end
-
-    # The storefront, for bouncing the customer to the confirmation page after
-    # payment. Must be the real site — a wrong value strands buyers.
-    def storefront_url
-      (ENV['STOREFRONT_URL'] || 'http://localhost:3000').to_s.chomp('/')
-    end
-
-    def razorpay_key_id
-      ENV['RAZORPAY_KEY_ID']
-    end
-
-    def razorpay_key_secret
-      ENV['RAZORPAY_KEY_SECRET']
-    end
-
     def load!
       # First connect to the database
       connect_to_database
