@@ -4,8 +4,9 @@ class App::Services::Analytics < App::Services::Base
   # signature check failed ('failed'). Those rows are abandoned checkout
   # attempts — they keep the `status` column default ('Processing'), so without
   # this filter they masquerade as live orders and inflate revenue.
-  # 'paid' (online) and 'cod_pending' (cash on delivery) are collectable.
-  UNPAID_PAYMENT_STATES = %w[created failed].freeze
+  # 'test' orders come from PAYMENT_TEST_MODE in development — nothing was
+  # charged. 'paid' (online) and 'cod_pending' (cash on delivery) are collectable.
+  UNPAID_PAYMENT_STATES = %w[created failed test].freeze
 
   # Read-only dashboard/analytics figures computed from live data.
   #
@@ -20,10 +21,6 @@ class App::Services::Analytics < App::Services::Base
     return_success({
       products:   Product.count,
       categories: Category.count,
-      gallery:    GalleryItem.count,
-      blogs:      BlogPost.count,
-      case_studies: CaseStudy.count,
-      stories:    Story.count,
       faqs:       Faq.count,
       leads:      Lead.count,
       orders:     Order.count,

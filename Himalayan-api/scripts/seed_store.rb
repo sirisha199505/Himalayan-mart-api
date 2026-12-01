@@ -9,8 +9,7 @@ App.load!
 M = App::Models
 
 puts "Clearing store tables…"
-[M::Product, M::Category, M::GalleryItem, M::Faq, M::BlogPost,
- M::CaseStudy, M::Story, M::Lead, M::SeoEntry, M::Order, M::Customer, M::Setting].each { |m| m.dataset.delete }
+[M::Product, M::Category, M::Faq, M::Lead, M::SeoEntry, M::Order, M::Customer, M::Setting].each { |m| m.dataset.delete }
 
 IMG = ->(f) { "/images/gallery/#{f}" }
 
@@ -53,19 +52,6 @@ products = [
 ]
 products.each { |p| M::Product.create(p) }
 
-puts "Gallery…"
-gallery = [
-  { title: 'Warm Living Room Retreat', category: 'Living Room', image: IMG['sofa.jpg'],        span: 'wide',   location: 'Hyderabad' },
-  { title: 'Designer Master Bedroom',  category: 'Bedroom',     image: IMG['designer-bed.jpg'], span: 'tall',   location: 'Bengaluru' },
-  { title: 'Family Dining Space',      category: 'Dining',      image: IMG['dining-set.jpg'],   span: 'normal', location: 'Chennai' },
-  { title: 'Modern Home Office',       category: 'Office',      image: IMG['home-office.jpg'],  span: 'normal', location: 'Pune' },
-  { title: 'Hotel Lobby Fit-out',      category: 'Commercial',  image: IMG['hotel.jpg'],        span: 'wide',   location: 'Goa' },
-  { title: 'Boardroom Setup',          category: 'Office',      image: IMG['conference.jpg'],   span: 'normal', location: 'Mumbai' },
-  { title: 'Cafe Seating',             category: 'Commercial',  image: IMG['cafe.jpg'],         span: 'normal', location: 'Hyderabad' },
-  { title: 'Sliding Wardrobe',         category: 'Bedroom',     image: IMG['wardrobe.jpg'],     span: 'tall',   location: 'Delhi' }
-]
-gallery.each { |g| M::GalleryItem.create(g) }
-
 puts "FAQs…"
 [
   { category: 'Products',      question: 'What materials do you use?', answer: 'We build with solid Sheesham, engineered wood, HR foam and premium fabrics.' },
@@ -75,56 +61,6 @@ puts "FAQs…"
   { category: 'Customization', question: 'Can I customise a piece?', answer: 'Absolutely — most pieces can be made to order in your chosen finish.' },
   { category: 'Returns',       question: 'What is your return policy?', answer: 'Unused items can be returned within 7 days of delivery.' }
 ].each { |f| M::Faq.create(f) }
-
-puts "Blogs…"
-[
-  { title: 'How to Choose the Perfect Sofa', category: 'Furniture Buying Guides', author: 'Priya Menon',
-    author_role: 'Lead Interior Designer', date: '2026-05-28', cover: IMG['sofa.jpg'],
-    excerpt: 'From frame and foam to fabric — everything you need to know.',
-    tags: ['sofas', 'living room', 'buying guide'], content: 'Choosing a sofa is one of the biggest furniture decisions…' },
-  { title: 'Designing a Productive Home Office', category: 'Workspace Design', author: 'Rahul Verma',
-    author_role: 'Design Consultant', date: '2026-05-14', cover: IMG['home-office.jpg'],
-    excerpt: 'Set up a workspace that keeps you focused and comfortable.',
-    tags: ['office', 'workspace'], content: 'A great home office starts with the right desk…' },
-  { title: 'Caring for Solid Wood Furniture', category: 'Furniture Care', author: 'Anjali Rao',
-    author_role: 'Craftsperson', date: '2026-04-30', cover: IMG['dining-set.jpg'],
-    excerpt: 'Simple habits to keep your wood furniture beautiful for decades.',
-    tags: ['care', 'wood'], content: 'Solid wood furniture rewards a little regular care…' }
-].each { |b| M::BlogPost.create(b) }
-
-puts "Case studies…"
-[
-  { title: "A Modern Villa's Living Spaces", client: 'The Reddy Residence', location: 'Jubilee Hills, Hyderabad',
-    category: 'Residential', cover: IMG['sofa.jpg'], summary: 'A complete living and dining fit-out.',
-    requirement: 'The family wanted a cohesive, warm living space.',
-    solution: 'We anchored the double-height space with a large sectional.',
-    outcome: 'Delivered and installed in five weeks.',
-    challenges: ['Double-height living room', 'Tight timeline'],
-    furniture_used: ['Aspen L-Shaped Sectional', 'Aria Dining Set'],
-    stats: [{ label: 'Area', value: '4,000 sq ft' }, { label: 'Timeline', value: '5 weeks' }],
-    gallery: [IMG['sofa.jpg'], IMG['dining-set.jpg']] },
-  { title: 'Boutique Hotel Lobby', client: 'Coastal Stays', location: 'Panjim, Goa',
-    category: 'Commercial', cover: IMG['hotel.jpg'], summary: 'Reception and lounge furniture for a boutique hotel.',
-    requirement: 'Durable yet stylish furniture for high footfall.',
-    solution: 'Contract-grade seating with a warm palette.',
-    outcome: 'A welcoming lobby that handles heavy use.',
-    challenges: ['High footfall', 'Coastal humidity'],
-    furniture_used: ['Reception Desk', 'Lounge Sofas'],
-    stats: [{ label: 'Seats', value: '40+' }] }
-].each { |c| M::CaseStudy.create(c) }
-
-puts "Stories…"
-[
-  { title: 'Our Journey', kicker: 'Where it began', cover: IMG['imported.jpg'],
-    excerpt: 'From a single workshop to a premium furniture house.',
-    body: 'Himalayan Furniture Mart began with a simple belief…' },
-  { title: 'Our Craftsmanship', kicker: 'How we build', cover: IMG['dining-set.jpg'],
-    excerpt: 'Every joint, every finish, made to last.',
-    body: 'Craftsmanship is at the heart of everything we make…' },
-  { title: 'Behind the Workshop', kicker: 'Meet the makers', cover: IMG['workstation.jpg'],
-    excerpt: 'The people who bring our furniture to life.',
-    body: 'Our workshop is home to a team of skilled artisans…' }
-].each { |s| M::Story.create(s) }
 
 puts "Leads…"
 [
@@ -184,6 +120,6 @@ admin.active    = true
 admin.save
 
 puts "Done. Counts:"
-%w[Product Category GalleryItem Faq BlogPost CaseStudy Story Lead Order Customer SeoEntry Setting User].each do |k|
+%w[Product Category Faq Lead Order Customer SeoEntry Setting User].each do |k|
   puts "  #{k}: #{M.const_get(k).count}"
 end

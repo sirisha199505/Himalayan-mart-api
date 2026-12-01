@@ -1,88 +1,177 @@
 require 'openssl'
 require 'securerandom'
 
-# Public (guest) checkout — Cash on Delivery only.
+# Signed-in checkout with online payment through Razorpay.
 #
-# Security: the browser never sets the payable amount. Every order is priced
-# on the server from the DB `products` table by slug.
+#   1. create_order — prices the cart from the DB, saves the order as
+#      payment_status 'created', and opens a matching Razorpay order.
+#   2. The browser runs Razorpay's checkout popup against that order.
+#   3. verify — checks Razorpay's HMAC signature and marks the order paid.
+#
+# Security: the browser never sets the payable amount (every line is priced
+# from the `products` table), and only a valid signature — or Razorpay's own
+# API, see reconcile! — can mark an order paid.
 class App::Services::Checkout < App::Services::Base
-  # GET /api/checkout/order?code=…&token=…  — public order detail lookup.
-  # The token is an HMAC of the code, handed to the buyer at checkout, so only
-  # someone with the confirmation link can view the order (no login needed).
+  RAZORPAY_BASE = 'https://api.razorpay.com/v1'.freeze
+
+  # POST /api/checkout/create-order
+  def create_order
+    unless App.razorpay_configured? || App.payment_test_mode?
+      return_errors!('Online payment is not configured yet. Please try again later.', 503)
+    end
+
+    customer = require_customer!
+    ship = shipping_data!
+    line_items, total = price_items!
+    amount = total * 100 # Razorpay works in paise
+
+    order = build_order(customer, ship, line_items, total, amount)
+    return_errors!(order.errors, 400) unless order.save
+    order.update(code: gen_code(order.id))
+
+    return place_test_order(order) unless App.razorpay_configured?
+
+    status, body = razorpay(:post, '/orders',
+                            amount: amount, currency: 'INR', receipt: order.code,
+                            notes: { order_code: order.code })
+    unless status.to_i.between?(200, 299) && body&.dig('id')
+      order.update(payment_status: 'failed')
+      App.logger.error("[razorpay] create order #{order.code}: #{status} #{body.inspect}")
+      return_errors!('Could not reach the payment gateway. Please try again.', 502)
+    end
+
+    order.update(razorpay_order_id: body['id'], gateway_order_id: body['id'])
+
+    return_success(
+      order_code: order.code,
+      token: order_token(order.code),
+      key_id: App.razorpay_key_id,
+      razorpay_order_id: body['id'],
+      amount: amount,
+      currency: 'INR',
+      prefill: { name: ship[:customer], email: customer.email, contact: ship[:phone] }
+    )
+  end
+
+  # POST /api/checkout/verify
+  # data: { razorpay_order_id, razorpay_payment_id, razorpay_signature }
+  def verify
+    check_presence!(:razorpay_order_id, :razorpay_payment_id, :razorpay_signature)
+    rzp_order_id = params[:razorpay_order_id].to_s
+    payment_id   = params[:razorpay_payment_id].to_s
+    signature    = params[:razorpay_signature].to_s
+
+    order = Order.first(razorpay_order_id: rzp_order_id)
+    return_errors!('Order not found', 404) unless order
+
+    expected = OpenSSL::HMAC.hexdigest('SHA256', App.razorpay_key_secret.to_s,
+                                       "#{rzp_order_id}|#{payment_id}")
+    unless Rack::Utils.secure_compare(expected, signature)
+      App.logger.warn("[razorpay] signature mismatch on #{order.code}")
+      return_errors!('Payment could not be verified. If money was deducted, it will be reconciled automatically.', 400)
+    end
+
+    mark_paid!(order, payment_id: payment_id, signature: signature)
+    return_success(order_code: order.code, token: order_token(order.code), payment_status: 'paid')
+  end
+
+  # GET /api/checkout/order?code=…&token=… — the confirmation page's lookup.
+  # The token is an HMAC of the code handed over at checkout, so the link
+  # works without a session but can't be guessed.
   def show
     code  = qs[:code].to_s
-    token = qs[:token].to_s
     order = Order.first(code: code)
     return_errors!('Order not found', 404) unless order
-    unless Rack::Utils.secure_compare(order_token(code), token)
+    unless Rack::Utils.secure_compare(order_token(code), qs[:token].to_s)
       return_errors!('Invalid or missing order token', 403)
     end
 
-    return_success(public_order(order))
-  end
-
-
-  # POST /api/checkout/cod — place a Cash-on-Delivery order.
-  def place_cod
-    cust = customer_data!
-    line_items, total = price_items!
-    amount = total * 100
-
-    order = build_order(cust, line_items, total, amount,
-                        payment_method: 'cod', payment_status: 'cod_pending',
-                        status: 'Processing', gateway: 'cod')
-    return_errors!(order.errors, 400) unless order.save
-    order.update(code: gen_code(order.id))
-    upsert_customer(order)
-    send_order_emails(order)
-
-    return_success(order_code: order.code, token: order_token(order.code), payment_method: 'cod')
+    reconcile!(order) if order.payment_status == 'created'
+    return_success(App::OrderView.detail(order))
   end
 
   private
 
+  # PAYMENT_TEST_MODE (development only): no gateway, nothing charged. The
+  # order is kept and trackable but marked 'test', which revenue ignores and
+  # which sends no emails.
+  def place_test_order(order)
+    order.update(payment_method: 'test', payment_status: 'test', gateway: 'test', status: 'Processing')
+    return_success(order_code: order.code, token: order_token(order.code), test_mode: true)
+  end
+
+  def require_customer!
+    App::CustomerAuth.customer_for(request.env['HTTP_AUTHORIZATION']) ||
+      request.halt(401, { status: 'error', data: 'Please sign in to place an order.' })
+  end
+
+  # A buyer can close the tab after paying but before `verify` runs. Asking
+  # Razorpay directly settles those orders the next time anyone looks.
+  def reconcile!(order)
+    return if order.razorpay_order_id.to_s.empty?
+
+    status, body = razorpay(:get, "/orders/#{order.razorpay_order_id}/payments")
+    return unless status.to_i.between?(200, 299)
+
+    captured = Array(body&.dig('items')).find do |p|
+      p['status'] == 'captured' && p['amount'].to_i == order.amount.to_i
+    end
+    mark_paid!(order, payment_id: captured['id']) if captured
+  rescue => e
+    App.logger.error("[razorpay] reconcile #{order.code}: #{e.message}")
+  end
+
+  # Idempotent: a second call (verify after reconcile, a double submit) does
+  # not re-count the customer's totals or re-send emails.
+  def mark_paid!(order, payment_id:, signature: nil)
+    return if order.payment_status == 'paid'
+
+    order.update(payment_status: 'paid', status: 'Processing',
+                 razorpay_payment_id: payment_id, gateway_payment_id: payment_id,
+                 razorpay_signature: signature, gateway_signature: signature,
+                 payment_verified_at: Time.now)
+    record_purchase(order)
+    send_order_emails(order)
+  end
+
+  def razorpay(verb, path, payload = nil)
+    http = HTTPX.plugin(:basic_auth)
+                .basic_auth(App.razorpay_key_id.to_s, App.razorpay_key_secret.to_s)
+                .with(timeout: { request_timeout: 15 })
+    resp = payload ? http.send(verb, "#{RAZORPAY_BASE}#{path}", json: payload)
+                   : http.send(verb, "#{RAZORPAY_BASE}#{path}")
+    # Only a connection failure has no response; a 4xx/5xx still carries
+    # Razorpay's own error JSON, which callers log and act on.
+    if resp.is_a?(HTTPX::ErrorResponse)
+      App.logger.error("[razorpay] #{verb.upcase} #{path} failed: #{resp.error.message}")
+      return [nil, nil]
+    end
+    [resp.status, (JSON.parse(resp.body.to_s) rescue nil)]
+  end
+
   # Stateless per-order token (no DB column needed). Unguessable without the
-  # server secret, so it gates public order lookup.
+  # server secret, so it gates the confirmation-page lookup.
   def order_token(code)
     OpenSSL::HMAC.hexdigest('SHA256', ENV['JWT_SECRET'].to_s, "order:#{code}")
   end
 
-  # Whitelisted, buyer-facing view of an order.
-  def public_order(o)
-    li = o.line_items
-    li = JSON.parse(li) if li.is_a?(String)
-    {
-      code: o.code, status: o.status, date: o.date,
-      payment_method: o.payment_method, payment_status: o.payment_status,
-      total: o.total, amount: o.amount, currency: o.currency, items: o.items,
-      line_items: li,
-      customer: {
-        name: o.customer, phone: o.phone, email: o.email,
-        address: o.address, city: o.city, state: o.state, pincode: o.pincode
-      }
-    }
+  # Validate + normalize the delivery details from params[:shipping].
+  def shipping_data!
+    s = params[:shipping] || {}
+    name, phone, address = s[:name].to_s.strip, s[:phone].to_s.strip, s[:address].to_s.strip
+    pincode = s[:pincode].to_s.strip
+
+    errors = {}
+    errors[:name]    = 'Enter the recipient name' if name.empty?
+    errors[:phone]   = 'Enter a valid 10-digit mobile number' unless phone.match?(MOBILE_RE)
+    errors[:address] = 'Enter the delivery address' if address.empty?
+    errors[:pincode] = 'Enter a valid 6-digit pincode' unless pincode.match?(/\A[1-9]\d{5}\z/)
+    return_errors!(errors, 400) unless errors.empty?
+
+    { customer: name, phone: phone, address: address, pincode: pincode,
+      city: s[:city].to_s.strip, state: s[:state].to_s.strip }
   end
 
-  # Validate + normalize the buyer details from params[:customer].
-  def customer_data!
-    c = params[:customer] || {}
-    name    = c[:name].to_s.strip
-    phone   = c[:phone].to_s.strip
-    address = c[:address].to_s.strip
-    if name.empty? || phone.empty? || address.empty?
-      return_errors!({ customer: 'Name, phone and address are required' }, 400)
-    end
-    unless phone.match?(MOBILE_RE)
-      return_errors!({ phone: 'Enter a valid 10-digit mobile number' }, 400)
-    end
-    {
-      customer: name, email: c[:email].to_s.strip, phone: phone,
-      address: address, city: c[:city].to_s.strip,
-      state: c[:state].to_s.strip, pincode: c[:pincode].to_s.strip
-    }
-  end
-
-  # Price the cart from the DB. Returns [line_items(Array), total(Integer ₹)].
   def price_items!
     raw = params[:items]
     return_errors!({ items: 'Cart is empty' }, 400) if raw.nil? || raw.empty?
@@ -93,8 +182,9 @@ class App::Services::Checkout < App::Services::Base
       slug = it[:slug].to_s
       qty  = it[:qty].to_i
       qty  = 1 if qty < 1
-      product = Product.first(slug: slug)
-      return_errors!({ items: "Unknown product: #{slug}" }, 400) unless product
+      # Same rule as the storefront: only products that are on the store.
+      product = Product.first(slug: slug, active: true)
+      return_errors!({ items: "This product is no longer available: #{slug}" }, 400) unless product
       return_errors!({ items: "Out of stock: #{product.name}" }, 400) unless product.in_stock
       return_errors!({ items: "Not available for online purchase: #{product.name}" }, 400) if product.price.to_i <= 0
 
@@ -106,14 +196,14 @@ class App::Services::Checkout < App::Services::Base
     [line_items, total]
   end
 
-  def build_order(cust, line_items, total, amount, attrs)
-    Order.new({
-      customer: cust[:customer], email: cust[:email], phone: cust[:phone],
-      address: cust[:address], city: cust[:city], state: cust[:state], pincode: cust[:pincode],
+  def build_order(customer, ship, line_items, total, amount)
+    Order.new(ship.merge(
+      customer_id: customer.id, email: customer.email,
       line_items: line_items, items: line_items.sum { |li| li[:qty] },
       total: total, amount: amount, currency: 'INR',
+      payment_method: 'razorpay', payment_status: 'created', gateway: 'razorpay',
       date: Time.now.strftime('%Y-%m-%d')
-    }.merge(attrs))
+    ))
   end
 
   # Sequential, human-friendly order number derived from the (unique,
@@ -122,30 +212,21 @@ class App::Services::Checkout < App::Services::Base
     "HFM-#{1000 + id.to_i}"
   end
 
-  # Maintain the admin `customers` aggregate (by email when present, else name).
-  def upsert_customer(order)
-    return if order.email.to_s.empty? && order.customer.to_s.empty?
-    existing = order.email.to_s.empty? ? Customer.first(name: order.customer)
-                                       : Customer.first(email: order.email)
-    if existing
-      existing.update(
-        orders: existing.orders.to_i + 1,
-        spent: existing.spent.to_i + order.total.to_i
-      )
-    else
-      Customer.create(
-        name: order.customer, email: order.email, city: order.city,
-        orders: 1, spent: order.total.to_i,
-        since: Time.now.strftime('%Y-%m-%d')
-      )
-    end
+  # Keep the admin's per-customer totals current. Runs once per paid order.
+  def record_purchase(order)
+    customer = Customer[order.customer_id]
+    return unless customer
+
+    customer.update(orders: customer.orders.to_i + 1,
+                    spent: customer.spent.to_i + order.total.to_i,
+                    city: customer.city.to_s.empty? ? order.city : customer.city)
   rescue => e
-    App.logger.error("customer upsert failed: #{e.message}")
+    App.logger.error("customer totals update failed for #{order.code}: #{e.message}")
   end
 
   # ── Order confirmation emails ───────────────────────────────────────────
-  # When a COD order is placed, send a
-  # receipt to the customer and a notification to the store owner. Never
+  # Once payment is confirmed, send a receipt to the customer and a
+  # notification to the store owner. Never
   # raises: a mail failure must not roll back an order that is already saved.
   def send_order_emails(order)
     buyer = order.email.to_s.strip
@@ -177,17 +258,7 @@ class App::Services::Checkout < App::Services::Base
   end
 
   def payment_label(_order)
-    'Cash on Delivery'
-  end
-
-  # Buyer-facing wording for the payment state. The raw column values
-  # ('cod_pending') are internal and must not leak into receipts.
-  def payment_state_label(order)
-    case order.payment_status
-    when 'paid'        then 'Paid'
-    when 'cod_pending' then 'Payable on delivery'
-    else order.payment_status.to_s
-    end
+    'Paid online (Razorpay)'
   end
 
   # Indian digit grouping: ₹1,40,970 rather than ₹140,970.
@@ -231,7 +302,7 @@ class App::Services::Checkout < App::Services::Base
         </tr>
       </table>
       <p style="margin:18px 0 0;font-size:14px;color:#{MUTED};line-height:1.7;">
-        <strong style="color:#{CHARCOAL};">Payment:</strong> #{payment_label(order)} — #{payment_state_label(order)}<br/>
+        <strong style="color:#{CHARCOAL};">Payment:</strong> #{payment_label(order)}<br/>
         <strong style="color:#{CHARCOAL};">Deliver to:</strong> #{order.customer}, #{order.phone}<br/>
         #{address}
       </p>

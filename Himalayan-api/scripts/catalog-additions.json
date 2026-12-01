@@ -1,0 +1,2662 @@
+{
+ "categories": [
+  {
+   "slug": "furniture-sets",
+   "name": "Combo Sets",
+   "tagline": "Furnish a whole home at once",
+   "description": "1BHK and 2BHK furniture combo sets — bedroom, living and dining in one order.",
+   "image": "/images/gallery/sofa.jpg",
+   "icon": "Sofa",
+   "featured": true
+  }
+ ],
+ "products": [
+  {
+   "slug": "mbm-classe",
+   "name": "Classe Visitor Chair",
+   "category": "chairs",
+   "short_description": "Visitor chair for reception and meeting areas. BIFMA certified by MBM India.",
+   "description": "Classe Visitor Chair from MBM India's BIFMA-certified range. Visitor chair for reception and meeting areas. Tested by TÜV Rheinland for strength, durability and safety.",
+   "images": [
+    "/images/products/mbm/views/classe-view1.jpg",
+    "/images/products/mbm/views/classe-view2.jpg",
+    "/images/products/mbm/classe.jpg",
+    "/images/products/extra/classe-certificate.jpg",
+    "/images/products/extra/mbm-classe-card.jpg"
+   ],
+   "badges": [
+    "BIFMA Certified"
+   ],
+   "seating": null,
+   "specs": [
+    {
+     "label": "Brand",
+     "value": "MBM India"
+    },
+    {
+     "label": "Certification",
+     "value": "BIFMA certified — tested by TÜV Rheinland"
+    }
+   ]
+  },
+  {
+   "slug": "mbm-eiffel",
+   "name": "Eiffel Chair (HB & MB)",
+   "category": "chairs",
+   "short_description": "Office chair available in high-back (HB) and mid-back (MB) versions. BIFMA certified by MBM India.",
+   "description": "Eiffel Chair (HB & MB) from MBM India's BIFMA-certified range. Office chair available in high-back (HB) and mid-back (MB) versions. Tested by TÜV Rheinland for strength, durability and safety.",
+   "images": [
+    "/images/products/mbm/views/eiffel-view1.jpg",
+    "/images/products/mbm/views/eiffel-view2.jpg",
+    "/images/products/mbm/eiffel.jpg",
+    "/images/products/extra/eiffel-certificate.jpg",
+    "/images/products/extra/mbm-eiffel-card.jpg"
+   ],
+   "badges": [
+    "BIFMA Certified"
+   ],
+   "seating": null,
+   "specs": [
+    {
+     "label": "Brand",
+     "value": "MBM India"
+    },
+    {
+     "label": "Certification",
+     "value": "BIFMA certified — tested by TÜV Rheinland"
+    },
+    {
+     "label": "Variants",
+     "value": "High back (HB) & mid back (MB)"
+    }
+   ]
+  },
+  {
+   "slug": "mbm-feather",
+   "name": "Feather Chair (HB & MB)",
+   "category": "chairs",
+   "short_description": "Office chair available in high-back (HB) and mid-back (MB) versions. BIFMA certified by MBM India.",
+   "description": "Feather Chair (HB & MB) from MBM India's BIFMA-certified range. Office chair available in high-back (HB) and mid-back (MB) versions. Tested by TÜV Rheinland for strength, durability and safety.",
+   "images": [
+    "/images/products/mbm/views/feather-view1.jpg",
+    "/images/products/mbm/views/feather-view2.jpg",
+    "/images/products/mbm/feather.jpg",
+    "/images/products/extra/feather-certificate.jpg",
+    "/images/products/extra/mbm-feather-card.jpg"
+   ],
+   "badges": [
+    "BIFMA Certified"
+   ],
+   "seating": null,
+   "specs": [
+    {
+     "label": "Brand",
+     "value": "MBM India"
+    },
+    {
+     "label": "Certification",
+     "value": "BIFMA certified — tested by TÜV Rheinland"
+    },
+    {
+     "label": "Variants",
+     "value": "High back (HB) & mid back (MB)"
+    }
+   ]
+  },
+  {
+   "slug": "mbm-mustang",
+   "name": "Mustang Chair (HB & MB)",
+   "category": "chairs",
+   "short_description": "Office chair available in high-back (HB) and mid-back (MB) versions. BIFMA certified by MBM India.",
+   "description": "Mustang Chair (HB & MB) from MBM India's BIFMA-certified range. Office chair available in high-back (HB) and mid-back (MB) versions. Tested by TÜV Rheinland for strength, durability and safety.",
+   "images": [
+    "/images/products/mbm/views/mustang-view1.jpg",
+    "/images/products/mbm/views/mustang-view2.jpg",
+    "/images/products/mbm/mustang.jpg",
+    "/images/products/extra/mustang-certificate.jpg",
+    "/images/products/extra/mbm-mustang-card.jpg"
+   ],
+   "badges": [
+    "BIFMA Certified"
+   ],
+   "seating": null,
+   "specs": [
+    {
+     "label": "Brand",
+     "value": "MBM India"
+    },
+    {
+     "label": "Certification",
+     "value": "BIFMA certified — tested by TÜV Rheinland"
+    },
+    {
+     "label": "Variants",
+     "value": "High back (HB) & mid back (MB)"
+    }
+   ]
+  },
+  {
+   "slug": "mbm-glanza",
+   "name": "Glanza Chair (HB & MB)",
+   "category": "chairs",
+   "short_description": "Office chair available in high-back (HB) and mid-back (MB) versions. BIFMA certified by MBM India.",
+   "description": "Glanza Chair (HB & MB) from MBM India's BIFMA-certified range. Office chair available in high-back (HB) and mid-back (MB) versions. Tested by TÜV Rheinland for strength, durability and safety.",
+   "images": [
+    "/images/products/mbm/views/glanza-view1.jpg",
+    "/images/products/mbm/views/glanza-view2.jpg",
+    "/images/products/mbm/glanza.jpg",
+    "/images/products/extra/glanza-certificate.jpg",
+    "/images/products/extra/mbm-glanza-card.jpg"
+   ],
+   "badges": [
+    "BIFMA Certified"
+   ],
+   "seating": null,
+   "specs": [
+    {
+     "label": "Brand",
+     "value": "MBM India"
+    },
+    {
+     "label": "Certification",
+     "value": "BIFMA certified — tested by TÜV Rheinland"
+    },
+    {
+     "label": "Variants",
+     "value": "High back (HB) & mid back (MB)"
+    }
+   ]
+  },
+  {
+   "slug": "mbm-quartz",
+   "name": "Quartz Chair (HB & MB)",
+   "category": "chairs",
+   "short_description": "Office chair available in high-back (HB) and mid-back (MB) versions. BIFMA certified by MBM India.",
+   "description": "Quartz Chair (HB & MB) from MBM India's BIFMA-certified range. Office chair available in high-back (HB) and mid-back (MB) versions. Tested by TÜV Rheinland for strength, durability and safety.",
+   "images": [
+    "/images/products/mbm/views/quartz-view1.jpg",
+    "/images/products/mbm/views/quartz-view2.jpg",
+    "/images/products/mbm/views/quartz-view3.jpg",
+    "/images/products/mbm/quartz.jpg",
+    "/images/products/extra/quartz-certificate.jpg",
+    "/images/products/extra/mbm-quartz-card.jpg"
+   ],
+   "badges": [
+    "BIFMA Certified"
+   ],
+   "seating": null,
+   "specs": [
+    {
+     "label": "Brand",
+     "value": "MBM India"
+    },
+    {
+     "label": "Certification",
+     "value": "BIFMA certified — tested by TÜV Rheinland"
+    },
+    {
+     "label": "Variants",
+     "value": "High back (HB) & mid back (MB)"
+    }
+   ]
+  },
+  {
+   "slug": "mbm-zoom",
+   "name": "Zoom Chair (HB & MB)",
+   "category": "chairs",
+   "short_description": "Office chair available in high-back (HB) and mid-back (MB) versions. BIFMA certified by MBM India.",
+   "description": "Zoom Chair (HB & MB) from MBM India's BIFMA-certified range. Office chair available in high-back (HB) and mid-back (MB) versions. Tested by TÜV Rheinland for strength, durability and safety.",
+   "images": [
+    "/images/products/mbm/views/zoom-view1.jpg",
+    "/images/products/mbm/views/zoom-view2.jpg",
+    "/images/products/mbm/views/zoom-view3.jpg",
+    "/images/products/mbm/zoom.jpg",
+    "/images/products/extra/zoom-certificate.jpg",
+    "/images/products/extra/mbm-zoom-card.jpg"
+   ],
+   "badges": [
+    "BIFMA Certified"
+   ],
+   "seating": null,
+   "specs": [
+    {
+     "label": "Brand",
+     "value": "MBM India"
+    },
+    {
+     "label": "Certification",
+     "value": "BIFMA certified — tested by TÜV Rheinland"
+    },
+    {
+     "label": "Variants",
+     "value": "High back (HB) & mid back (MB)"
+    }
+   ]
+  },
+  {
+   "slug": "mbm-velfire",
+   "name": "Velfire Chair (HB & MB)",
+   "category": "chairs",
+   "short_description": "Office chair available in high-back (HB) and mid-back (MB) versions. BIFMA certified by MBM India.",
+   "description": "Velfire Chair (HB & MB) from MBM India's BIFMA-certified range. Office chair available in high-back (HB) and mid-back (MB) versions. Tested by TÜV Rheinland for strength, durability and safety.",
+   "images": [
+    "/images/products/mbm/velfire.jpg",
+    "/images/products/extra/velfire-certificate.jpg",
+    "/images/products/extra/mbm-velfire-card.jpg"
+   ],
+   "badges": [
+    "BIFMA Certified"
+   ],
+   "seating": null,
+   "specs": [
+    {
+     "label": "Brand",
+     "value": "MBM India"
+    },
+    {
+     "label": "Certification",
+     "value": "BIFMA certified — tested by TÜV Rheinland"
+    },
+    {
+     "label": "Variants",
+     "value": "High back (HB) & mid back (MB)"
+    }
+   ]
+  },
+  {
+   "slug": "mbm-bravo",
+   "name": "Bravo MB Chair",
+   "category": "chairs",
+   "short_description": "Mid-back office chair. BIFMA certified by MBM India.",
+   "description": "Bravo MB Chair from MBM India's BIFMA-certified range. Mid-back office chair. Tested by TÜV Rheinland for strength, durability and safety.",
+   "images": [
+    "/images/products/mbm/views/bravo-view1.jpg",
+    "/images/products/mbm/views/bravo-view2.jpg",
+    "/images/products/mbm/bravo.jpg",
+    "/images/products/extra/bravo-certificate.jpg",
+    "/images/products/extra/mbm-bravo-card.jpg"
+   ],
+   "badges": [
+    "BIFMA Certified"
+   ],
+   "seating": null,
+   "specs": [
+    {
+     "label": "Brand",
+     "value": "MBM India"
+    },
+    {
+     "label": "Certification",
+     "value": "BIFMA certified — tested by TÜV Rheinland"
+    },
+    {
+     "label": "Variants",
+     "value": "Mid back (MB)"
+    }
+   ]
+  },
+  {
+   "slug": "mbm-ditto",
+   "name": "Ditto Chair",
+   "category": "chairs",
+   "short_description": "Office work chair. BIFMA certified by MBM India.",
+   "description": "Ditto Chair from MBM India's BIFMA-certified range. Office work chair. Tested by TÜV Rheinland for strength, durability and safety.",
+   "images": [
+    "/images/products/mbm/ditto.jpg",
+    "/images/products/extra/ditto-certificate.jpg",
+    "/images/products/extra/mbm-ditto-card.jpg"
+   ],
+   "badges": [
+    "BIFMA Certified"
+   ],
+   "seating": null,
+   "specs": [
+    {
+     "label": "Brand",
+     "value": "MBM India"
+    },
+    {
+     "label": "Certification",
+     "value": "BIFMA certified — tested by TÜV Rheinland"
+    }
+   ]
+  },
+  {
+   "slug": "mbm-comfort",
+   "name": "Comfort Multi-Purpose Chair",
+   "category": "chairs",
+   "short_description": "Multi-purpose stacking chair for cafeterias, training rooms and events. BIFMA certified by MBM India.",
+   "description": "Comfort Multi-Purpose Chair from MBM India's BIFMA-certified range. Multi-purpose stacking chair for cafeterias, training rooms and events. Tested by TÜV Rheinland for strength, durability and safety.",
+   "images": [
+    "/images/products/mbm/comfort.jpg",
+    "/images/products/extra/comfort-certificate.jpg",
+    "/images/products/extra/mbm-comfort-card.jpg"
+   ],
+   "badges": [
+    "BIFMA Certified"
+   ],
+   "seating": null,
+   "specs": [
+    {
+     "label": "Brand",
+     "value": "MBM India"
+    },
+    {
+     "label": "Certification",
+     "value": "BIFMA certified — tested by TÜV Rheinland"
+    }
+   ]
+  },
+  {
+   "slug": "mbm-yaris",
+   "name": "Yaris Chair (HB & MB)",
+   "category": "chairs",
+   "short_description": "Office chair available in high-back (HB) and mid-back (MB) versions. BIFMA certified by MBM India.",
+   "description": "Yaris Chair (HB & MB) from MBM India's BIFMA-certified range. Office chair available in high-back (HB) and mid-back (MB) versions. Tested by TÜV Rheinland for strength, durability and safety.",
+   "images": [
+    "/images/products/mbm/views/yaris-view1.jpg",
+    "/images/products/mbm/views/yaris-view2.jpg",
+    "/images/products/mbm/views/yaris-view3.jpg",
+    "/images/products/mbm/yaris.jpg",
+    "/images/products/extra/yaris-certificate.jpg",
+    "/images/products/extra/mbm-yaris-card.jpg"
+   ],
+   "badges": [
+    "BIFMA Certified"
+   ],
+   "seating": null,
+   "specs": [
+    {
+     "label": "Brand",
+     "value": "MBM India"
+    },
+    {
+     "label": "Certification",
+     "value": "BIFMA certified — tested by TÜV Rheinland"
+    },
+    {
+     "label": "Variants",
+     "value": "High back (HB) & mid back (MB)"
+    }
+   ]
+  },
+  {
+   "slug": "mbm-vento",
+   "name": "Vento Chair (HB & MB)",
+   "category": "chairs",
+   "short_description": "Office chair available in high-back (HB) and mid-back (MB) versions. BIFMA certified by MBM India.",
+   "description": "Vento Chair (HB & MB) from MBM India's BIFMA-certified range. Office chair available in high-back (HB) and mid-back (MB) versions. Tested by TÜV Rheinland for strength, durability and safety.",
+   "images": [
+    "/images/products/mbm/views/vento-view1.jpg",
+    "/images/products/mbm/views/vento-view2.jpg",
+    "/images/products/mbm/views/vento-view3.jpg",
+    "/images/products/mbm/vento.jpg",
+    "/images/products/extra/vento-certificate.jpg",
+    "/images/products/extra/mbm-vento-card.jpg"
+   ],
+   "badges": [
+    "BIFMA Certified"
+   ],
+   "seating": null,
+   "specs": [
+    {
+     "label": "Brand",
+     "value": "MBM India"
+    },
+    {
+     "label": "Certification",
+     "value": "BIFMA certified — tested by TÜV Rheinland"
+    },
+    {
+     "label": "Variants",
+     "value": "High back (HB) & mid back (MB)"
+    }
+   ]
+  },
+  {
+   "slug": "mbm-polar",
+   "name": "Polar MB Chair",
+   "category": "chairs",
+   "short_description": "Mid-back office chair. BIFMA certified by MBM India.",
+   "description": "Polar MB Chair from MBM India's BIFMA-certified range. Mid-back office chair. Tested by TÜV Rheinland for strength, durability and safety.",
+   "images": [
+    "/images/products/mbm/views/polar-view1.jpg",
+    "/images/products/mbm/views/polar-view2.jpg",
+    "/images/products/mbm/polar.jpg",
+    "/images/products/extra/polar-certificate.jpg",
+    "/images/products/extra/mbm-polar-card.jpg"
+   ],
+   "badges": [
+    "BIFMA Certified"
+   ],
+   "seating": null,
+   "specs": [
+    {
+     "label": "Brand",
+     "value": "MBM India"
+    },
+    {
+     "label": "Certification",
+     "value": "BIFMA certified — tested by TÜV Rheinland"
+    },
+    {
+     "label": "Variants",
+     "value": "Mid back (MB)"
+    }
+   ]
+  },
+  {
+   "slug": "mbm-rio",
+   "name": "Rio Chair (HB & MB)",
+   "category": "chairs",
+   "short_description": "Office chair available in high-back (HB) and mid-back (MB) versions. BIFMA certified by MBM India.",
+   "description": "Rio Chair (HB & MB) from MBM India's BIFMA-certified range. Office chair available in high-back (HB) and mid-back (MB) versions. Tested by TÜV Rheinland for strength, durability and safety.",
+   "images": [
+    "/images/products/mbm/views/rio-view1.jpg",
+    "/images/products/mbm/views/rio-view2.jpg",
+    "/images/products/mbm/views/rio-view3.jpg",
+    "/images/products/mbm/rio.jpg",
+    "/images/products/extra/rio-certificate.jpg",
+    "/images/products/extra/mbm-rio-card.jpg"
+   ],
+   "badges": [
+    "BIFMA Certified"
+   ],
+   "seating": null,
+   "specs": [
+    {
+     "label": "Brand",
+     "value": "MBM India"
+    },
+    {
+     "label": "Certification",
+     "value": "BIFMA certified — tested by TÜV Rheinland"
+    },
+    {
+     "label": "Variants",
+     "value": "High back (HB) & mid back (MB)"
+    }
+   ]
+  },
+  {
+   "slug": "mbm-ecco",
+   "name": "Ecco Chair (HB & MB)",
+   "category": "chairs",
+   "short_description": "Office chair available in high-back (HB) and mid-back (MB) versions. BIFMA certified by MBM India.",
+   "description": "Ecco Chair (HB & MB) from MBM India's BIFMA-certified range. Office chair available in high-back (HB) and mid-back (MB) versions. Tested by TÜV Rheinland for strength, durability and safety.",
+   "images": [
+    "/images/products/mbm/views/ecco-view1.jpg",
+    "/images/products/mbm/views/ecco-view2.jpg",
+    "/images/products/mbm/ecco.jpg",
+    "/images/products/extra/ecco-certificate.jpg",
+    "/images/products/extra/mbm-ecco-card.jpg"
+   ],
+   "badges": [
+    "BIFMA Certified"
+   ],
+   "seating": null,
+   "specs": [
+    {
+     "label": "Brand",
+     "value": "MBM India"
+    },
+    {
+     "label": "Certification",
+     "value": "BIFMA certified — tested by TÜV Rheinland"
+    },
+    {
+     "label": "Variants",
+     "value": "High back (HB) & mid back (MB)"
+    }
+   ]
+  },
+  {
+   "slug": "mbm-optimus-elite",
+   "name": "Optimus Elite HB Chair",
+   "category": "chairs",
+   "short_description": "High-back office chair. BIFMA certified by MBM India.",
+   "description": "Optimus Elite HB Chair from MBM India's BIFMA-certified range. High-back office chair. Tested by TÜV Rheinland for strength, durability and safety.",
+   "images": [
+    "/images/products/mbm/views/optimus-elite-view1.jpg",
+    "/images/products/mbm/views/optimus-elite-view2.jpg",
+    "/images/products/mbm/optimus-elite.jpg",
+    "/images/products/extra/optimus-elite-certificate.jpg",
+    "/images/products/extra/mbm-optimus-elite-card.jpg"
+   ],
+   "badges": [
+    "BIFMA Certified"
+   ],
+   "seating": null,
+   "specs": [
+    {
+     "label": "Brand",
+     "value": "MBM India"
+    },
+    {
+     "label": "Certification",
+     "value": "BIFMA certified — tested by TÜV Rheinland"
+    },
+    {
+     "label": "Variants",
+     "value": "High back (HB)"
+    }
+   ]
+  },
+  {
+   "slug": "mbm-comfy",
+   "name": "Comfy HB Chair",
+   "category": "chairs",
+   "short_description": "High-back office chair. BIFMA certified by MBM India.",
+   "description": "Comfy HB Chair from MBM India's BIFMA-certified range. High-back office chair. Tested by TÜV Rheinland for strength, durability and safety.",
+   "images": [
+    "/images/products/mbm/views/comfy-view1.jpg",
+    "/images/products/mbm/views/comfy-view2.jpg",
+    "/images/products/mbm/comfy.jpg",
+    "/images/products/extra/comfy-certificate.jpg",
+    "/images/products/extra/mbm-comfy-card.jpg"
+   ],
+   "badges": [
+    "BIFMA Certified"
+   ],
+   "seating": null,
+   "specs": [
+    {
+     "label": "Brand",
+     "value": "MBM India"
+    },
+    {
+     "label": "Certification",
+     "value": "BIFMA certified — tested by TÜV Rheinland"
+    },
+    {
+     "label": "Variants",
+     "value": "High back (HB)"
+    }
+   ]
+  },
+  {
+   "slug": "mbm-butterfly",
+   "name": "Butterfly HB Chair",
+   "category": "chairs",
+   "short_description": "High-back office chair. BIFMA certified by MBM India.",
+   "description": "Butterfly HB Chair from MBM India's BIFMA-certified range. High-back office chair. Tested by TÜV Rheinland for strength, durability and safety.",
+   "images": [
+    "/images/products/mbm/views/butterfly-view1.jpg",
+    "/images/products/mbm/views/butterfly-view2.jpg",
+    "/images/products/mbm/butterfly.jpg",
+    "/images/products/extra/butterfly-certificate.jpg",
+    "/images/products/extra/mbm-butterfly-card.jpg"
+   ],
+   "badges": [
+    "BIFMA Certified"
+   ],
+   "seating": null,
+   "specs": [
+    {
+     "label": "Brand",
+     "value": "MBM India"
+    },
+    {
+     "label": "Certification",
+     "value": "BIFMA certified — tested by TÜV Rheinland"
+    },
+    {
+     "label": "Variants",
+     "value": "High back (HB)"
+    }
+   ]
+  },
+  {
+   "slug": "mbm-marvel-1",
+   "name": "Marvel 1 HB Chair",
+   "category": "chairs",
+   "short_description": "High-back office chair. BIFMA certified by MBM India.",
+   "description": "Marvel 1 HB Chair from MBM India's BIFMA-certified range. High-back office chair. Tested by TÜV Rheinland for strength, durability and safety.",
+   "images": [
+    "/images/products/mbm/views/marvel-1-view1.jpg",
+    "/images/products/mbm/views/marvel-1-view2.jpg",
+    "/images/products/mbm/marvel-1.jpg",
+    "/images/products/extra/marvel-1-certificate.jpg",
+    "/images/products/extra/mbm-marvel-1-card.jpg"
+   ],
+   "badges": [
+    "BIFMA Certified"
+   ],
+   "seating": null,
+   "specs": [
+    {
+     "label": "Brand",
+     "value": "MBM India"
+    },
+    {
+     "label": "Certification",
+     "value": "BIFMA certified — tested by TÜV Rheinland"
+    },
+    {
+     "label": "Variants",
+     "value": "High back (HB)"
+    }
+   ]
+  },
+  {
+   "slug": "mbm-marvel-2",
+   "name": "Marvel 2 HB Chair",
+   "category": "chairs",
+   "short_description": "High-back office chair. BIFMA certified by MBM India.",
+   "description": "Marvel 2 HB Chair from MBM India's BIFMA-certified range. High-back office chair. Tested by TÜV Rheinland for strength, durability and safety.",
+   "images": [
+    "/images/products/mbm/views/marvel-2-view1.jpg",
+    "/images/products/mbm/views/marvel-2-view2.jpg",
+    "/images/products/mbm/marvel-2.jpg",
+    "/images/products/extra/marvel-2-certificate.jpg",
+    "/images/products/extra/mbm-marvel-2-card.jpg"
+   ],
+   "badges": [
+    "BIFMA Certified"
+   ],
+   "seating": null,
+   "specs": [
+    {
+     "label": "Brand",
+     "value": "MBM India"
+    },
+    {
+     "label": "Certification",
+     "value": "BIFMA certified — tested by TÜV Rheinland"
+    },
+    {
+     "label": "Variants",
+     "value": "High back (HB)"
+    }
+   ]
+  },
+  {
+   "slug": "mbm-aura",
+   "name": "Aura Chair (HB & MB)",
+   "category": "chairs",
+   "short_description": "Office chair available in high-back (HB) and mid-back (MB) versions. BIFMA certified by MBM India.",
+   "description": "Aura Chair (HB & MB) from MBM India's BIFMA-certified range. Office chair available in high-back (HB) and mid-back (MB) versions. Tested by TÜV Rheinland for strength, durability and safety.",
+   "images": [
+    "/images/products/mbm/views/aura-view1.jpg",
+    "/images/products/mbm/views/aura-view2.jpg",
+    "/images/products/mbm/views/aura-view3.jpg",
+    "/images/products/mbm/aura.jpg",
+    "/images/products/extra/aura-certificate.jpg",
+    "/images/products/extra/mbm-aura-card.jpg"
+   ],
+   "badges": [
+    "BIFMA Certified"
+   ],
+   "seating": null,
+   "specs": [
+    {
+     "label": "Brand",
+     "value": "MBM India"
+    },
+    {
+     "label": "Certification",
+     "value": "BIFMA certified — tested by TÜV Rheinland"
+    },
+    {
+     "label": "Variants",
+     "value": "High back (HB) & mid back (MB)"
+    }
+   ]
+  },
+  {
+   "slug": "mbm-bonai",
+   "name": "Bonai MB Chair",
+   "category": "chairs",
+   "short_description": "Mid-back office chair. BIFMA certified by MBM India.",
+   "description": "Bonai MB Chair from MBM India's BIFMA-certified range. Mid-back office chair. Tested by TÜV Rheinland for strength, durability and safety.",
+   "images": [
+    "/images/products/mbm/views/bonai-view1.jpg",
+    "/images/products/mbm/views/bonai-view2.jpg",
+    "/images/products/mbm/bonai.jpg",
+    "/images/products/extra/bonai-certificate.jpg",
+    "/images/products/extra/mbm-bonai-card.jpg"
+   ],
+   "badges": [
+    "BIFMA Certified"
+   ],
+   "seating": null,
+   "specs": [
+    {
+     "label": "Brand",
+     "value": "MBM India"
+    },
+    {
+     "label": "Certification",
+     "value": "BIFMA certified — tested by TÜV Rheinland"
+    },
+    {
+     "label": "Variants",
+     "value": "Mid back (MB)"
+    }
+   ]
+  },
+  {
+   "slug": "mbm-matrix",
+   "name": "Matrix HB Chair",
+   "category": "chairs",
+   "short_description": "High-back office chair. BIFMA certified by MBM India.",
+   "description": "Matrix HB Chair from MBM India's BIFMA-certified range. High-back office chair. Tested by TÜV Rheinland for strength, durability and safety.",
+   "images": [
+    "/images/products/mbm/views/matrix-view1.jpg",
+    "/images/products/mbm/views/matrix-view2.jpg",
+    "/images/products/mbm/matrix.jpg",
+    "/images/products/extra/matrix-certificate.jpg",
+    "/images/products/extra/mbm-matrix-card.jpg"
+   ],
+   "badges": [
+    "BIFMA Certified"
+   ],
+   "seating": null,
+   "specs": [
+    {
+     "label": "Brand",
+     "value": "MBM India"
+    },
+    {
+     "label": "Certification",
+     "value": "BIFMA certified — tested by TÜV Rheinland"
+    },
+    {
+     "label": "Variants",
+     "value": "High back (HB)"
+    }
+   ]
+  },
+  {
+   "slug": "mbm-hilite",
+   "name": "Hilite Chair (HB & MB)",
+   "category": "chairs",
+   "short_description": "Office chair available in high-back (HB) and mid-back (MB) versions. BIFMA certified by MBM India.",
+   "description": "Hilite Chair (HB & MB) from MBM India's BIFMA-certified range. Office chair available in high-back (HB) and mid-back (MB) versions. Tested by TÜV Rheinland for strength, durability and safety.",
+   "images": [
+    "/images/products/mbm/views/hilite-view1.jpg",
+    "/images/products/mbm/views/hilite-view2.jpg",
+    "/images/products/mbm/hilite.jpg",
+    "/images/products/extra/hilite-certificate.jpg",
+    "/images/products/extra/mbm-hilite-card.jpg"
+   ],
+   "badges": [
+    "BIFMA Certified"
+   ],
+   "seating": null,
+   "specs": [
+    {
+     "label": "Brand",
+     "value": "MBM India"
+    },
+    {
+     "label": "Certification",
+     "value": "BIFMA certified — tested by TÜV Rheinland"
+    },
+    {
+     "label": "Variants",
+     "value": "High back (HB) & mid back (MB)"
+    }
+   ]
+  },
+  {
+   "slug": "mbm-mystic",
+   "name": "Mystic MB Chair",
+   "category": "chairs",
+   "short_description": "Mid-back office chair. BIFMA certified by MBM India.",
+   "description": "Mystic MB Chair from MBM India's BIFMA-certified range. Mid-back office chair. Tested by TÜV Rheinland for strength, durability and safety.",
+   "images": [
+    "/images/products/mbm/views/mystic-view1.jpg",
+    "/images/products/mbm/views/mystic-view2.jpg",
+    "/images/products/mbm/mystic.jpg",
+    "/images/products/extra/mystic-certificate.jpg",
+    "/images/products/extra/mbm-mystic-card.jpg"
+   ],
+   "badges": [
+    "BIFMA Certified"
+   ],
+   "seating": null,
+   "specs": [
+    {
+     "label": "Brand",
+     "value": "MBM India"
+    },
+    {
+     "label": "Certification",
+     "value": "BIFMA certified — tested by TÜV Rheinland"
+    },
+    {
+     "label": "Variants",
+     "value": "Mid back (MB)"
+    }
+   ]
+  },
+  {
+   "slug": "mbm-jazz",
+   "name": "Jazz MB Chair",
+   "category": "chairs",
+   "short_description": "Mid-back office chair. BIFMA certified by MBM India.",
+   "description": "Jazz MB Chair from MBM India's BIFMA-certified range. Mid-back office chair. Tested by TÜV Rheinland for strength, durability and safety.",
+   "images": [
+    "/images/products/mbm/views/jazz-view1.jpg",
+    "/images/products/mbm/views/jazz-view2.jpg",
+    "/images/products/mbm/jazz.jpg",
+    "/images/products/extra/jazz-certificate.jpg",
+    "/images/products/extra/mbm-jazz-card.jpg"
+   ],
+   "badges": [
+    "BIFMA Certified"
+   ],
+   "seating": null,
+   "specs": [
+    {
+     "label": "Brand",
+     "value": "MBM India"
+    },
+    {
+     "label": "Certification",
+     "value": "BIFMA certified — tested by TÜV Rheinland"
+    },
+    {
+     "label": "Variants",
+     "value": "Mid back (MB)"
+    }
+   ]
+  },
+  {
+   "slug": "mbm-flash",
+   "name": "Flash MB Chair",
+   "category": "chairs",
+   "short_description": "Mid-back office chair. BIFMA certified by MBM India.",
+   "description": "Flash MB Chair from MBM India's BIFMA-certified range. Mid-back office chair. Tested by TÜV Rheinland for strength, durability and safety.",
+   "images": [
+    "/images/products/mbm/views/flash-view1.jpg",
+    "/images/products/mbm/views/flash-view2.jpg",
+    "/images/products/mbm/flash.jpg",
+    "/images/products/extra/flash-certificate.jpg",
+    "/images/products/extra/mbm-flash-card.jpg"
+   ],
+   "badges": [
+    "BIFMA Certified"
+   ],
+   "seating": null,
+   "specs": [
+    {
+     "label": "Brand",
+     "value": "MBM India"
+    },
+    {
+     "label": "Certification",
+     "value": "BIFMA certified — tested by TÜV Rheinland"
+    },
+    {
+     "label": "Variants",
+     "value": "Mid back (MB)"
+    }
+   ]
+  },
+  {
+   "slug": "mbm-spencer",
+   "name": "Spencer MB Chair",
+   "category": "chairs",
+   "short_description": "Mid-back office chair. BIFMA certified by MBM India.",
+   "description": "Spencer MB Chair from MBM India's BIFMA-certified range. Mid-back office chair. Tested by TÜV Rheinland for strength, durability and safety.",
+   "images": [
+    "/images/products/mbm/views/spencer-view1.jpg",
+    "/images/products/mbm/views/spencer-view2.jpg",
+    "/images/products/mbm/spencer.jpg",
+    "/images/products/extra/spencer-certificate.jpg",
+    "/images/products/extra/mbm-spencer-card.jpg"
+   ],
+   "badges": [
+    "BIFMA Certified"
+   ],
+   "seating": null,
+   "specs": [
+    {
+     "label": "Brand",
+     "value": "MBM India"
+    },
+    {
+     "label": "Certification",
+     "value": "BIFMA certified — tested by TÜV Rheinland"
+    },
+    {
+     "label": "Variants",
+     "value": "Mid back (MB)"
+    }
+   ]
+  },
+  {
+   "slug": "mbm-dynamic",
+   "name": "Dynamic MB Chair",
+   "category": "chairs",
+   "short_description": "Mid-back office chair. BIFMA certified by MBM India.",
+   "description": "Dynamic MB Chair from MBM India's BIFMA-certified range. Mid-back office chair. Tested by TÜV Rheinland for strength, durability and safety.",
+   "images": [
+    "/images/products/mbm/views/dynamic-view1.jpg",
+    "/images/products/mbm/views/dynamic-view2.jpg",
+    "/images/products/mbm/dynamic.jpg",
+    "/images/products/extra/dynamic-certificate.jpg",
+    "/images/products/extra/mbm-dynamic-card.jpg"
+   ],
+   "badges": [
+    "BIFMA Certified"
+   ],
+   "seating": null,
+   "specs": [
+    {
+     "label": "Brand",
+     "value": "MBM India"
+    },
+    {
+     "label": "Certification",
+     "value": "BIFMA certified — tested by TÜV Rheinland"
+    },
+    {
+     "label": "Variants",
+     "value": "Mid back (MB)"
+    }
+   ]
+  },
+  {
+   "slug": "mbm-804-netted",
+   "name": "804 Netted MB Chair",
+   "category": "chairs",
+   "short_description": "Mid-back office chair. BIFMA certified by MBM India.",
+   "description": "804 Netted MB Chair from MBM India's BIFMA-certified range. Mid-back office chair. Tested by TÜV Rheinland for strength, durability and safety.",
+   "images": [
+    "/images/products/mbm/views/804-netted-view1.jpg",
+    "/images/products/mbm/views/804-netted-view2.jpg",
+    "/images/products/mbm/804-netted.jpg",
+    "/images/products/extra/804-netted-certificate.jpg",
+    "/images/products/extra/mbm-804-netted-card.jpg"
+   ],
+   "badges": [
+    "BIFMA Certified"
+   ],
+   "seating": null,
+   "specs": [
+    {
+     "label": "Brand",
+     "value": "MBM India"
+    },
+    {
+     "label": "Certification",
+     "value": "BIFMA certified — tested by TÜV Rheinland"
+    },
+    {
+     "label": "Variants",
+     "value": "Mid back (MB)"
+    }
+   ]
+  },
+  {
+   "slug": "mbm-cherry",
+   "name": "Cherry MB Chair",
+   "category": "chairs",
+   "short_description": "Mid-back office chair. BIFMA certified by MBM India.",
+   "description": "Cherry MB Chair from MBM India's BIFMA-certified range. Mid-back office chair. Tested by TÜV Rheinland for strength, durability and safety.",
+   "images": [
+    "/images/products/mbm/views/cherry-view1.jpg",
+    "/images/products/mbm/views/cherry-view2.jpg",
+    "/images/products/mbm/cherry.jpg",
+    "/images/products/extra/cherry-certificate.jpg",
+    "/images/products/extra/mbm-cherry-card.jpg"
+   ],
+   "badges": [
+    "BIFMA Certified"
+   ],
+   "seating": null,
+   "specs": [
+    {
+     "label": "Brand",
+     "value": "MBM India"
+    },
+    {
+     "label": "Certification",
+     "value": "BIFMA certified — tested by TÜV Rheinland"
+    },
+    {
+     "label": "Variants",
+     "value": "Mid back (MB)"
+    }
+   ]
+  },
+  {
+   "slug": "mbm-805-netted",
+   "name": "805 Netted MB Chair",
+   "category": "chairs",
+   "short_description": "Mid-back office chair. BIFMA certified by MBM India.",
+   "description": "805 Netted MB Chair from MBM India's BIFMA-certified range. Mid-back office chair. Tested by TÜV Rheinland for strength, durability and safety.",
+   "images": [
+    "/images/products/mbm/views/805-netted-view1.jpg",
+    "/images/products/mbm/views/805-netted-view2.jpg",
+    "/images/products/mbm/805-netted.jpg",
+    "/images/products/extra/805-netted-certificate.jpg",
+    "/images/products/extra/mbm-805-netted-card.jpg"
+   ],
+   "badges": [
+    "BIFMA Certified"
+   ],
+   "seating": null,
+   "specs": [
+    {
+     "label": "Brand",
+     "value": "MBM India"
+    },
+    {
+     "label": "Certification",
+     "value": "BIFMA certified — tested by TÜV Rheinland"
+    },
+    {
+     "label": "Variants",
+     "value": "Mid back (MB)"
+    }
+   ]
+  },
+  {
+   "slug": "mbm-kaabel",
+   "name": "Kaabel MB Chair",
+   "category": "chairs",
+   "short_description": "Mid-back office chair. BIFMA certified by MBM India.",
+   "description": "Kaabel MB Chair from MBM India's BIFMA-certified range. Mid-back office chair. Tested by TÜV Rheinland for strength, durability and safety.",
+   "images": [
+    "/images/products/mbm/views/kaabel-view1.jpg",
+    "/images/products/mbm/views/kaabel-view2.jpg",
+    "/images/products/mbm/kaabel.jpg",
+    "/images/products/extra/kaabel-certificate.jpg",
+    "/images/products/extra/mbm-kaabel-card.jpg"
+   ],
+   "badges": [
+    "BIFMA Certified"
+   ],
+   "seating": null,
+   "specs": [
+    {
+     "label": "Brand",
+     "value": "MBM India"
+    },
+    {
+     "label": "Certification",
+     "value": "BIFMA certified — tested by TÜV Rheinland"
+    },
+    {
+     "label": "Variants",
+     "value": "Mid back (MB)"
+    }
+   ]
+  },
+  {
+   "slug": "mbm-scales",
+   "name": "Scales Chair",
+   "category": "chairs",
+   "short_description": "Office work chair. BIFMA certified by MBM India.",
+   "description": "Scales Chair from MBM India's BIFMA-certified range. Office work chair. Tested by TÜV Rheinland for strength, durability and safety.",
+   "images": [
+    "/images/products/mbm/views/scales-view1.jpg",
+    "/images/products/mbm/views/scales-view2.jpg",
+    "/images/products/mbm/scales.jpg",
+    "/images/products/extra/scales-certificate.jpg",
+    "/images/products/extra/mbm-scales-card.jpg"
+   ],
+   "badges": [
+    "BIFMA Certified"
+   ],
+   "seating": null,
+   "specs": [
+    {
+     "label": "Brand",
+     "value": "MBM India"
+    },
+    {
+     "label": "Certification",
+     "value": "BIFMA certified — tested by TÜV Rheinland"
+    }
+   ]
+  },
+  {
+   "slug": "mbm-x-meshnack",
+   "name": "X Meshnack Chair",
+   "category": "chairs",
+   "short_description": "Office work chair. BIFMA certified by MBM India.",
+   "description": "X Meshnack Chair from MBM India's BIFMA-certified range. Office work chair. Tested by TÜV Rheinland for strength, durability and safety.",
+   "images": [
+    "/images/products/mbm/x-meshnack.jpg",
+    "/images/products/extra/x-meshnack-certificate.jpg",
+    "/images/products/extra/mbm-x-meshnack-card.jpg"
+   ],
+   "badges": [
+    "BIFMA Certified"
+   ],
+   "seating": null,
+   "specs": [
+    {
+     "label": "Brand",
+     "value": "MBM India"
+    },
+    {
+     "label": "Certification",
+     "value": "BIFMA certified — tested by TÜV Rheinland"
+    }
+   ]
+  },
+  {
+   "slug": "mbm-pears",
+   "name": "Pears MB Chair",
+   "category": "chairs",
+   "short_description": "Mid-back office chair. BIFMA certified by MBM India.",
+   "description": "Pears MB Chair from MBM India's BIFMA-certified range. Mid-back office chair. Tested by TÜV Rheinland for strength, durability and safety.",
+   "images": [
+    "/images/products/mbm/views/pears-view1.jpg",
+    "/images/products/mbm/views/pears-view2.jpg",
+    "/images/products/mbm/pears.jpg",
+    "/images/products/extra/pears-certificate.jpg",
+    "/images/products/extra/mbm-pears-card.jpg"
+   ],
+   "badges": [
+    "BIFMA Certified"
+   ],
+   "seating": null,
+   "specs": [
+    {
+     "label": "Brand",
+     "value": "MBM India"
+    },
+    {
+     "label": "Certification",
+     "value": "BIFMA certified — tested by TÜV Rheinland"
+    },
+    {
+     "label": "Variants",
+     "value": "Mid back (MB)"
+    }
+   ]
+  },
+  {
+   "slug": "mbm-solitaire",
+   "name": "Solitaire Visitor Chair",
+   "category": "chairs",
+   "short_description": "Visitor chair for reception and meeting areas. BIFMA certified by MBM India.",
+   "description": "Solitaire Visitor Chair from MBM India's BIFMA-certified range. Visitor chair for reception and meeting areas. Tested by TÜV Rheinland for strength, durability and safety.",
+   "images": [
+    "/images/products/mbm/views/solitaire-view1.jpg",
+    "/images/products/mbm/views/solitaire-view2.jpg",
+    "/images/products/mbm/solitaire.jpg",
+    "/images/products/extra/solitaire-certificate.jpg",
+    "/images/products/extra/mbm-solitaire-card.jpg"
+   ],
+   "badges": [
+    "BIFMA Certified"
+   ],
+   "seating": null,
+   "specs": [
+    {
+     "label": "Brand",
+     "value": "MBM India"
+    },
+    {
+     "label": "Certification",
+     "value": "BIFMA certified — tested by TÜV Rheinland"
+    }
+   ]
+  },
+  {
+   "slug": "mbm-aatso",
+   "name": "Aatso Training Chair",
+   "category": "chairs",
+   "short_description": "Training-room chair with writing pad. BIFMA certified by MBM India.",
+   "description": "Aatso Training Chair from MBM India's BIFMA-certified range. Training-room chair with writing pad. Tested by TÜV Rheinland for strength, durability and safety.",
+   "images": [
+    "/images/products/mbm/views/aatso-view1.jpg",
+    "/images/products/mbm/views/aatso-view2.jpg",
+    "/images/products/mbm/aatso.jpg",
+    "/images/products/extra/aatso-certificate.jpg",
+    "/images/products/extra/mbm-aatso-card.jpg"
+   ],
+   "badges": [
+    "BIFMA Certified"
+   ],
+   "seating": null,
+   "specs": [
+    {
+     "label": "Brand",
+     "value": "MBM India"
+    },
+    {
+     "label": "Certification",
+     "value": "BIFMA certified — tested by TÜV Rheinland"
+    }
+   ]
+  },
+  {
+   "slug": "mbm-flip-training",
+   "name": "Flip Training Chair",
+   "category": "chairs",
+   "short_description": "Training-room chair with writing pad. BIFMA certified by MBM India.",
+   "description": "Flip Training Chair from MBM India's BIFMA-certified range. Training-room chair with writing pad. Tested by TÜV Rheinland for strength, durability and safety.",
+   "images": [
+    "/images/products/mbm/views/flip-training-view1.jpg",
+    "/images/products/mbm/views/flip-training-view2.jpg",
+    "/images/products/mbm/flip-training.jpg",
+    "/images/products/extra/flip-training-certificate.jpg",
+    "/images/products/extra/mbm-flip-training-card.jpg"
+   ],
+   "badges": [
+    "BIFMA Certified"
+   ],
+   "seating": null,
+   "specs": [
+    {
+     "label": "Brand",
+     "value": "MBM India"
+    },
+    {
+     "label": "Certification",
+     "value": "BIFMA certified — tested by TÜV Rheinland"
+    }
+   ]
+  },
+  {
+   "slug": "mbm-marvel-shell",
+   "name": "Marvel Shell Chair",
+   "category": "chairs",
+   "short_description": "Moulded shell chair for cafes, dining and breakout areas. BIFMA certified by MBM India.",
+   "description": "Marvel Shell Chair from MBM India's BIFMA-certified range. Moulded shell chair for cafes, dining and breakout areas. Tested by TÜV Rheinland for strength, durability and safety.",
+   "images": [
+    "/images/products/mbm/views/marvel-shell-view1.jpg",
+    "/images/products/mbm/views/marvel-shell-view2.jpg",
+    "/images/products/mbm/marvel-shell.jpg",
+    "/images/products/extra/marvel-shell-certificate.jpg",
+    "/images/products/extra/mbm-marvel-shell-card.jpg"
+   ],
+   "badges": [
+    "BIFMA Certified"
+   ],
+   "seating": null,
+   "specs": [
+    {
+     "label": "Brand",
+     "value": "MBM India"
+    },
+    {
+     "label": "Certification",
+     "value": "BIFMA certified — tested by TÜV Rheinland"
+    }
+   ]
+  },
+  {
+   "slug": "mbm-axis-shell",
+   "name": "Axis Shell Chair",
+   "category": "chairs",
+   "short_description": "Moulded shell chair for cafes, dining and breakout areas. BIFMA certified by MBM India.",
+   "description": "Axis Shell Chair from MBM India's BIFMA-certified range. Moulded shell chair for cafes, dining and breakout areas. Tested by TÜV Rheinland for strength, durability and safety.",
+   "images": [
+    "/images/products/mbm/views/axis-shell-view1.jpg",
+    "/images/products/mbm/views/axis-shell-view2.jpg",
+    "/images/products/mbm/axis-shell.jpg",
+    "/images/products/extra/axis-shell-certificate.jpg",
+    "/images/products/extra/mbm-axis-shell-card.jpg"
+   ],
+   "badges": [
+    "BIFMA Certified"
+   ],
+   "seating": null,
+   "specs": [
+    {
+     "label": "Brand",
+     "value": "MBM India"
+    },
+    {
+     "label": "Certification",
+     "value": "BIFMA certified — tested by TÜV Rheinland"
+    }
+   ]
+  },
+  {
+   "slug": "mbm-metro-sofa",
+   "name": "Metro 3-Seater Lounge Sofa",
+   "category": "office-furniture",
+   "short_description": "3-seater lounge seating for receptions and waiting areas. BIFMA certified by MBM India.",
+   "description": "Metro 3-Seater Lounge Sofa from MBM India's BIFMA-certified range. 3-seater lounge seating for receptions and waiting areas. Tested by TÜV Rheinland for strength, durability and safety.",
+   "images": [
+    "/images/products/mbm/metro-sofa.jpg",
+    "/images/products/extra/metro-sofa-certificate.jpg",
+    "/images/products/extra/mbm-metro-sofa-card.jpg"
+   ],
+   "badges": [
+    "BIFMA Certified"
+   ],
+   "seating": "3 Seater",
+   "specs": [
+    {
+     "label": "Brand",
+     "value": "MBM India"
+    },
+    {
+     "label": "Certification",
+     "value": "BIFMA certified — tested by TÜV Rheinland"
+    },
+    {
+     "label": "Variants",
+     "value": "3 Seater"
+    }
+   ]
+  },
+  {
+   "slug": "mbm-viva-sofa",
+   "name": "Viva 3-Seater Lounge Sofa",
+   "category": "office-furniture",
+   "short_description": "3-seater lounge seating for receptions and waiting areas. BIFMA certified by MBM India.",
+   "description": "Viva 3-Seater Lounge Sofa from MBM India's BIFMA-certified range. 3-seater lounge seating for receptions and waiting areas. Tested by TÜV Rheinland for strength, durability and safety.",
+   "images": [
+    "/images/products/mbm/viva-sofa.jpg",
+    "/images/products/extra/viva-sofa-certificate.jpg",
+    "/images/products/extra/mbm-viva-sofa-card.jpg"
+   ],
+   "badges": [
+    "BIFMA Certified"
+   ],
+   "seating": "3 Seater",
+   "specs": [
+    {
+     "label": "Brand",
+     "value": "MBM India"
+    },
+    {
+     "label": "Certification",
+     "value": "BIFMA certified — tested by TÜV Rheinland"
+    },
+    {
+     "label": "Variants",
+     "value": "3 Seater"
+    }
+   ]
+  },
+  {
+   "slug": "1bhk-furniture-combo-set",
+   "name": "1BHK Furniture Combo Set",
+   "category": "furniture-sets",
+   "short_description": "Everything to furnish a 1BHK in one order — bedroom, living and dining.",
+   "description": "A complete 1BHK furniture package. DRAFT — confirm the exact pieces and price with the client before switching this product on.",
+   "images": [
+    "/images/gallery/designer-bed.jpg",
+    "/images/gallery/sofa.jpg",
+    "/images/gallery/dining-set.jpg"
+   ],
+   "badges": [
+    "Combo Offer"
+   ],
+   "seating": null,
+   "specs": [
+    {
+     "label": "Package",
+     "value": "1BHK — bedroom, living room, dining"
+    }
+   ]
+  },
+  {
+   "slug": "2bhk-furniture-combo-set",
+   "name": "2BHK Furniture Combo Set",
+   "category": "furniture-sets",
+   "short_description": "Furnish a whole 2BHK at once — two bedrooms, living and dining.",
+   "description": "A complete 2BHK furniture package. DRAFT — confirm the exact pieces and price with the client before switching this product on.",
+   "images": [
+    "/images/gallery/sofa.jpg",
+    "/images/gallery/designer-bed.jpg",
+    "/images/gallery/wardrobe.jpg",
+    "/images/gallery/dining.jpg"
+   ],
+   "badges": [
+    "Combo Offer"
+   ],
+   "seating": null,
+   "specs": [
+    {
+     "label": "Package",
+     "value": "2BHK — two bedrooms, living room, dining"
+    }
+   ]
+  },
+  {
+   "slug": "hfm-cb01",
+   "name": "Classic Polished Bed – HFM-CB01",
+   "category": "beds",
+   "short_description": "Polished wooden bed with a panelled headboard and matching footboard, in a high-gloss finish.",
+   "description": "Polished wooden bed with a panelled headboard and matching footboard, in a high-gloss finish. Made by Himalayan Furniture Mart. Contact the store for sizes and finish options.",
+   "images": [
+    "/images/products/hfm/hfm-cb01.jpg",
+    "/images/products/hfm/hfm-cb01-2.jpg",
+    "/images/products/extra/hfm-cb01-detail.jpg",
+    "/images/products/extra/hfm-cb01-card.jpg"
+   ],
+   "badges": [],
+   "seating": null,
+   "specs": [
+    {
+     "label": "Design code",
+     "value": "HFM-CB01"
+    }
+   ]
+  },
+  {
+   "slug": "hfm-cb02",
+   "name": "Classic Polished Bed – HFM-CB02",
+   "category": "beds",
+   "short_description": "Polished wooden bed with a panelled headboard and matching footboard, in a high-gloss finish.",
+   "description": "Polished wooden bed with a panelled headboard and matching footboard, in a high-gloss finish. Made by Himalayan Furniture Mart. Contact the store for sizes and finish options.",
+   "images": [
+    "/images/products/hfm/hfm-cb02.jpg",
+    "/images/products/hfm/hfm-cb02-2.jpg",
+    "/images/products/extra/hfm-cb02-card.jpg"
+   ],
+   "badges": [],
+   "seating": null,
+   "specs": [
+    {
+     "label": "Design code",
+     "value": "HFM-CB02"
+    }
+   ]
+  },
+  {
+   "slug": "hfm-cb03",
+   "name": "Classic Polished Bed – HFM-CB03",
+   "category": "beds",
+   "short_description": "Polished wooden bed with a panelled headboard and matching footboard, in a high-gloss finish.",
+   "description": "Polished wooden bed with a panelled headboard and matching footboard, in a high-gloss finish. Made by Himalayan Furniture Mart. Contact the store for sizes and finish options.",
+   "images": [
+    "/images/products/hfm/hfm-cb03.jpg",
+    "/images/products/hfm/hfm-cb03-2.jpg",
+    "/images/products/extra/hfm-cb03-detail.jpg",
+    "/images/products/extra/hfm-cb03-card.jpg"
+   ],
+   "badges": [],
+   "seating": null,
+   "specs": [
+    {
+     "label": "Design code",
+     "value": "HFM-CB03"
+    }
+   ]
+  },
+  {
+   "slug": "hfm-cb04",
+   "name": "Classic Polished Bed – HFM-CB04",
+   "category": "beds",
+   "short_description": "Polished wooden bed with a panelled headboard and matching footboard, in a high-gloss finish.",
+   "description": "Polished wooden bed with a panelled headboard and matching footboard, in a high-gloss finish. Made by Himalayan Furniture Mart. Contact the store for sizes and finish options.",
+   "images": [
+    "/images/products/hfm/hfm-cb04.jpg",
+    "/images/products/extra/hfm-cb04-card.jpg"
+   ],
+   "badges": [],
+   "seating": null,
+   "specs": [
+    {
+     "label": "Design code",
+     "value": "HFM-CB04"
+    }
+   ]
+  },
+  {
+   "slug": "hfm-cb05",
+   "name": "Classic Polished Bed – HFM-CB05",
+   "category": "beds",
+   "short_description": "Polished wooden bed with a panelled headboard and matching footboard, in a high-gloss finish.",
+   "description": "Polished wooden bed with a panelled headboard and matching footboard, in a high-gloss finish. Made by Himalayan Furniture Mart. Contact the store for sizes and finish options.",
+   "images": [
+    "/images/products/hfm/hfm-cb05.jpg",
+    "/images/products/extra/hfm-cb05-detail.jpg",
+    "/images/products/extra/hfm-cb05-card.jpg"
+   ],
+   "badges": [],
+   "seating": null,
+   "specs": [
+    {
+     "label": "Design code",
+     "value": "HFM-CB05"
+    }
+   ]
+  },
+  {
+   "slug": "hfm-cb06",
+   "name": "Classic Polished Bed – HFM-CB06",
+   "category": "beds",
+   "short_description": "Polished wooden bed with a panelled headboard and matching footboard, in a high-gloss finish.",
+   "description": "Polished wooden bed with a panelled headboard and matching footboard, in a high-gloss finish. Made by Himalayan Furniture Mart. Contact the store for sizes and finish options.",
+   "images": [
+    "/images/products/hfm/hfm-cb06.jpg",
+    "/images/products/extra/hfm-cb06-detail.jpg",
+    "/images/products/extra/hfm-cb06-card.jpg"
+   ],
+   "badges": [],
+   "seating": null,
+   "specs": [
+    {
+     "label": "Design code",
+     "value": "HFM-CB06"
+    }
+   ]
+  },
+  {
+   "slug": "hfm-cb07",
+   "name": "Classic Polished Bed – HFM-CB07",
+   "category": "beds",
+   "short_description": "Polished wooden bed with a panelled headboard and matching footboard, in a high-gloss finish.",
+   "description": "Polished wooden bed with a panelled headboard and matching footboard, in a high-gloss finish. Made by Himalayan Furniture Mart. Contact the store for sizes and finish options.",
+   "images": [
+    "/images/products/hfm/hfm-cb07.jpg",
+    "/images/products/extra/hfm-cb07-detail.jpg",
+    "/images/products/extra/hfm-cb07-card.jpg"
+   ],
+   "badges": [],
+   "seating": null,
+   "specs": [
+    {
+     "label": "Design code",
+     "value": "HFM-CB07"
+    }
+   ]
+  },
+  {
+   "slug": "hfm-cb08",
+   "name": "Classic Polished Bed – HFM-CB08",
+   "category": "beds",
+   "short_description": "Polished wooden bed with a panelled headboard and matching footboard, in a high-gloss finish.",
+   "description": "Polished wooden bed with a panelled headboard and matching footboard, in a high-gloss finish. Made by Himalayan Furniture Mart. Contact the store for sizes and finish options.",
+   "images": [
+    "/images/products/hfm/hfm-cb08.jpg",
+    "/images/products/extra/hfm-cb08-detail.jpg",
+    "/images/products/extra/hfm-cb08-card.jpg"
+   ],
+   "badges": [],
+   "seating": null,
+   "specs": [
+    {
+     "label": "Design code",
+     "value": "HFM-CB08"
+    }
+   ]
+  },
+  {
+   "slug": "hfm-cb09",
+   "name": "Classic Polished Bed – HFM-CB09",
+   "category": "beds",
+   "short_description": "Polished wooden bed with a panelled headboard and matching footboard, in a high-gloss finish.",
+   "description": "Polished wooden bed with a panelled headboard and matching footboard, in a high-gloss finish. Made by Himalayan Furniture Mart. Contact the store for sizes and finish options.",
+   "images": [
+    "/images/products/hfm/hfm-cb09.jpg",
+    "/images/products/extra/hfm-cb09-detail.jpg",
+    "/images/products/extra/hfm-cb09-card.jpg"
+   ],
+   "badges": [],
+   "seating": null,
+   "specs": [
+    {
+     "label": "Design code",
+     "value": "HFM-CB09"
+    }
+   ]
+  },
+  {
+   "slug": "hfm-cb10",
+   "name": "Classic Polished Bed – HFM-CB10",
+   "category": "beds",
+   "short_description": "Polished wooden bed with a panelled headboard and matching footboard, in a high-gloss finish.",
+   "description": "Polished wooden bed with a panelled headboard and matching footboard, in a high-gloss finish. Made by Himalayan Furniture Mart. Contact the store for sizes and finish options.",
+   "images": [
+    "/images/products/hfm/hfm-cb10.jpg",
+    "/images/products/extra/hfm-cb10-detail.jpg",
+    "/images/products/extra/hfm-cb10-card.jpg"
+   ],
+   "badges": [],
+   "seating": null,
+   "specs": [
+    {
+     "label": "Design code",
+     "value": "HFM-CB10"
+    }
+   ]
+  },
+  {
+   "slug": "hfm-cb11",
+   "name": "Classic Polished Bed – HFM-CB11",
+   "category": "beds",
+   "short_description": "Polished wooden bed with a panelled headboard and matching footboard, in a high-gloss finish.",
+   "description": "Polished wooden bed with a panelled headboard and matching footboard, in a high-gloss finish. Made by Himalayan Furniture Mart. Contact the store for sizes and finish options.",
+   "images": [
+    "/images/products/hfm/hfm-cb11.jpg",
+    "/images/products/extra/hfm-cb11-detail.jpg",
+    "/images/products/extra/hfm-cb11-card.jpg"
+   ],
+   "badges": [],
+   "seating": null,
+   "specs": [
+    {
+     "label": "Design code",
+     "value": "HFM-CB11"
+    }
+   ]
+  },
+  {
+   "slug": "hfm-cb12",
+   "name": "Classic Polished Bed – HFM-CB12",
+   "category": "beds",
+   "short_description": "Polished wooden bed with a panelled headboard and matching footboard, in a high-gloss finish.",
+   "description": "Polished wooden bed with a panelled headboard and matching footboard, in a high-gloss finish. Made by Himalayan Furniture Mart. Contact the store for sizes and finish options.",
+   "images": [
+    "/images/products/hfm/hfm-cb12.jpg",
+    "/images/products/extra/hfm-cb12-card.jpg"
+   ],
+   "badges": [],
+   "seating": null,
+   "specs": [
+    {
+     "label": "Design code",
+     "value": "HFM-CB12"
+    }
+   ]
+  },
+  {
+   "slug": "hfm-cb13",
+   "name": "Classic Polished Bed – HFM-CB13",
+   "category": "beds",
+   "short_description": "Polished wooden bed with a panelled headboard and matching footboard, in a high-gloss finish.",
+   "description": "Polished wooden bed with a panelled headboard and matching footboard, in a high-gloss finish. Made by Himalayan Furniture Mart. Contact the store for sizes and finish options.",
+   "images": [
+    "/images/products/hfm/hfm-cb13.jpg",
+    "/images/products/extra/hfm-cb13-detail.jpg",
+    "/images/products/extra/hfm-cb13-card.jpg"
+   ],
+   "badges": [],
+   "seating": null,
+   "specs": [
+    {
+     "label": "Design code",
+     "value": "HFM-CB13"
+    }
+   ]
+  },
+  {
+   "slug": "hfm-cb14",
+   "name": "Classic Polished Bed – HFM-CB14",
+   "category": "beds",
+   "short_description": "Polished wooden bed with a panelled headboard and matching footboard, in a high-gloss finish.",
+   "description": "Polished wooden bed with a panelled headboard and matching footboard, in a high-gloss finish. Made by Himalayan Furniture Mart. Contact the store for sizes and finish options.",
+   "images": [
+    "/images/products/hfm/hfm-cb14.jpg",
+    "/images/products/extra/hfm-cb14-detail.jpg",
+    "/images/products/extra/hfm-cb14-card.jpg"
+   ],
+   "badges": [],
+   "seating": null,
+   "specs": [
+    {
+     "label": "Design code",
+     "value": "HFM-CB14"
+    }
+   ]
+  },
+  {
+   "slug": "hfm-cb15",
+   "name": "Classic Polished Bed – HFM-CB15",
+   "category": "beds",
+   "short_description": "Polished wooden bed with a panelled headboard and matching footboard, in a high-gloss finish.",
+   "description": "Polished wooden bed with a panelled headboard and matching footboard, in a high-gloss finish. Made by Himalayan Furniture Mart. Contact the store for sizes and finish options.",
+   "images": [
+    "/images/products/hfm/hfm-cb15.jpg",
+    "/images/products/extra/hfm-cb15-detail.jpg",
+    "/images/products/extra/hfm-cb15-card.jpg"
+   ],
+   "badges": [],
+   "seating": null,
+   "specs": [
+    {
+     "label": "Design code",
+     "value": "HFM-CB15"
+    }
+   ]
+  },
+  {
+   "slug": "hfm-cb16",
+   "name": "Classic Polished Bed – HFM-CB16",
+   "category": "beds",
+   "short_description": "Polished wooden bed with a panelled headboard and matching footboard, in a high-gloss finish.",
+   "description": "Polished wooden bed with a panelled headboard and matching footboard, in a high-gloss finish. Made by Himalayan Furniture Mart. Contact the store for sizes and finish options.",
+   "images": [
+    "/images/products/hfm/hfm-cb16.jpg",
+    "/images/products/extra/hfm-cb16-detail.jpg",
+    "/images/products/extra/hfm-cb16-card.jpg"
+   ],
+   "badges": [],
+   "seating": null,
+   "specs": [
+    {
+     "label": "Design code",
+     "value": "HFM-CB16"
+    }
+   ]
+  },
+  {
+   "slug": "hfm-cb17",
+   "name": "Classic Polished Bed – HFM-CB17",
+   "category": "beds",
+   "short_description": "Polished wooden bed with a panelled headboard and matching footboard, in a high-gloss finish.",
+   "description": "Polished wooden bed with a panelled headboard and matching footboard, in a high-gloss finish. Made by Himalayan Furniture Mart. Contact the store for sizes and finish options.",
+   "images": [
+    "/images/products/hfm/hfm-cb17.jpg",
+    "/images/products/extra/hfm-cb17-detail.jpg",
+    "/images/products/extra/hfm-cb17-card.jpg"
+   ],
+   "badges": [],
+   "seating": null,
+   "specs": [
+    {
+     "label": "Design code",
+     "value": "HFM-CB17"
+    }
+   ]
+  },
+  {
+   "slug": "hfm-cb18",
+   "name": "Classic Polished Bed – HFM-CB18",
+   "category": "beds",
+   "short_description": "Polished wooden bed with a panelled headboard and matching footboard, in a high-gloss finish.",
+   "description": "Polished wooden bed with a panelled headboard and matching footboard, in a high-gloss finish. Made by Himalayan Furniture Mart. Contact the store for sizes and finish options.",
+   "images": [
+    "/images/products/hfm/hfm-cb18.jpg",
+    "/images/products/extra/hfm-cb18-card.jpg"
+   ],
+   "badges": [],
+   "seating": null,
+   "specs": [
+    {
+     "label": "Design code",
+     "value": "HFM-CB18"
+    }
+   ]
+  },
+  {
+   "slug": "hfm-cb19",
+   "name": "Classic Polished Bed – HFM-CB19",
+   "category": "beds",
+   "short_description": "Polished wooden bed with a panelled headboard and matching footboard, in a high-gloss finish.",
+   "description": "Polished wooden bed with a panelled headboard and matching footboard, in a high-gloss finish. Made by Himalayan Furniture Mart. Contact the store for sizes and finish options.",
+   "images": [
+    "/images/products/hfm/hfm-cb19.jpg",
+    "/images/products/extra/hfm-cb19-detail.jpg",
+    "/images/products/extra/hfm-cb19-card.jpg"
+   ],
+   "badges": [],
+   "seating": null,
+   "specs": [
+    {
+     "label": "Design code",
+     "value": "HFM-CB19"
+    }
+   ]
+  },
+  {
+   "slug": "hfm-ms01",
+   "name": "Marriage Set Bed – HFM-MS01",
+   "category": "beds",
+   "short_description": "Statement \"marriage set\" bed with a decorative headboard, cushioned panels and a high-gloss top-shine finish.",
+   "description": "Statement \"marriage set\" bed with a decorative headboard, cushioned panels and a high-gloss top-shine finish. Made by Himalayan Furniture Mart. Contact the store for sizes and finish options.",
+   "images": [
+    "/images/products/hfm/hfm-ms01.jpg",
+    "/images/products/extra/hfm-ms01-detail.jpg",
+    "/images/products/extra/hfm-ms01-card.jpg"
+   ],
+   "badges": [],
+   "seating": null,
+   "specs": [
+    {
+     "label": "Design code",
+     "value": "HFM-MS01"
+    }
+   ]
+  },
+  {
+   "slug": "hfm-ms02",
+   "name": "Marriage Set Bed – HFM-MS02",
+   "category": "beds",
+   "short_description": "Statement \"marriage set\" bed with a decorative headboard, cushioned panels and a high-gloss top-shine finish.",
+   "description": "Statement \"marriage set\" bed with a decorative headboard, cushioned panels and a high-gloss top-shine finish. Made by Himalayan Furniture Mart. Contact the store for sizes and finish options.",
+   "images": [
+    "/images/products/hfm/hfm-ms02.jpg",
+    "/images/products/extra/hfm-ms02-detail.jpg",
+    "/images/products/extra/hfm-ms02-card.jpg"
+   ],
+   "badges": [],
+   "seating": null,
+   "specs": [
+    {
+     "label": "Design code",
+     "value": "HFM-MS02"
+    }
+   ]
+  },
+  {
+   "slug": "hfm-ms03",
+   "name": "Marriage Set Bed – HFM-MS03",
+   "category": "beds",
+   "short_description": "Statement \"marriage set\" bed with a decorative headboard, cushioned panels and a high-gloss top-shine finish.",
+   "description": "Statement \"marriage set\" bed with a decorative headboard, cushioned panels and a high-gloss top-shine finish. Made by Himalayan Furniture Mart. Contact the store for sizes and finish options.",
+   "images": [
+    "/images/products/hfm/hfm-ms03.jpg",
+    "/images/products/extra/hfm-ms03-detail.jpg",
+    "/images/products/extra/hfm-ms03-card.jpg"
+   ],
+   "badges": [],
+   "seating": null,
+   "specs": [
+    {
+     "label": "Design code",
+     "value": "HFM-MS03"
+    }
+   ]
+  },
+  {
+   "slug": "hfm-ms04",
+   "name": "Marriage Set Bed – HFM-MS04",
+   "category": "beds",
+   "short_description": "Statement \"marriage set\" bed with a decorative headboard, cushioned panels and a high-gloss top-shine finish.",
+   "description": "Statement \"marriage set\" bed with a decorative headboard, cushioned panels and a high-gloss top-shine finish. Made by Himalayan Furniture Mart. Contact the store for sizes and finish options.",
+   "images": [
+    "/images/products/hfm/hfm-ms04.jpg",
+    "/images/products/extra/hfm-ms04-detail.jpg",
+    "/images/products/extra/hfm-ms04-card.jpg"
+   ],
+   "badges": [],
+   "seating": null,
+   "specs": [
+    {
+     "label": "Design code",
+     "value": "HFM-MS04"
+    }
+   ]
+  },
+  {
+   "slug": "hfm-ms05",
+   "name": "Marriage Set Bed – HFM-MS05",
+   "category": "beds",
+   "short_description": "Statement \"marriage set\" bed with a decorative headboard, cushioned panels and a high-gloss top-shine finish.",
+   "description": "Statement \"marriage set\" bed with a decorative headboard, cushioned panels and a high-gloss top-shine finish. Made by Himalayan Furniture Mart. Contact the store for sizes and finish options.",
+   "images": [
+    "/images/products/hfm/hfm-ms05.jpg",
+    "/images/products/extra/hfm-ms05-detail.jpg",
+    "/images/products/extra/hfm-ms05-card.jpg"
+   ],
+   "badges": [],
+   "seating": null,
+   "specs": [
+    {
+     "label": "Design code",
+     "value": "HFM-MS05"
+    }
+   ]
+  },
+  {
+   "slug": "hfm-ms06",
+   "name": "Marriage Set Bed – HFM-MS06",
+   "category": "beds",
+   "short_description": "Statement \"marriage set\" bed with a decorative headboard, cushioned panels and a high-gloss top-shine finish.",
+   "description": "Statement \"marriage set\" bed with a decorative headboard, cushioned panels and a high-gloss top-shine finish. Made by Himalayan Furniture Mart. Contact the store for sizes and finish options.",
+   "images": [
+    "/images/products/hfm/hfm-ms06.jpg",
+    "/images/products/extra/hfm-ms06-detail.jpg",
+    "/images/products/extra/hfm-ms06-card.jpg"
+   ],
+   "badges": [],
+   "seating": null,
+   "specs": [
+    {
+     "label": "Design code",
+     "value": "HFM-MS06"
+    }
+   ]
+  },
+  {
+   "slug": "hfm-ms07",
+   "name": "Marriage Set Bed – HFM-MS07",
+   "category": "beds",
+   "short_description": "Statement \"marriage set\" bed with a decorative headboard, cushioned panels and a high-gloss top-shine finish.",
+   "description": "Statement \"marriage set\" bed with a decorative headboard, cushioned panels and a high-gloss top-shine finish. Made by Himalayan Furniture Mart. Contact the store for sizes and finish options.",
+   "images": [
+    "/images/products/hfm/hfm-ms07.jpg",
+    "/images/products/extra/hfm-ms07-card.jpg"
+   ],
+   "badges": [],
+   "seating": null,
+   "specs": [
+    {
+     "label": "Design code",
+     "value": "HFM-MS07"
+    }
+   ]
+  },
+  {
+   "slug": "hfm-ms08",
+   "name": "Marriage Set Bed – HFM-MS08",
+   "category": "beds",
+   "short_description": "Statement \"marriage set\" bed with a decorative headboard, cushioned panels and a high-gloss top-shine finish.",
+   "description": "Statement \"marriage set\" bed with a decorative headboard, cushioned panels and a high-gloss top-shine finish. Made by Himalayan Furniture Mart. Contact the store for sizes and finish options.",
+   "images": [
+    "/images/products/hfm/hfm-ms08.jpg",
+    "/images/products/extra/hfm-ms08-detail.jpg",
+    "/images/products/extra/hfm-ms08-card.jpg"
+   ],
+   "badges": [],
+   "seating": null,
+   "specs": [
+    {
+     "label": "Design code",
+     "value": "HFM-MS08"
+    }
+   ]
+  },
+  {
+   "slug": "hfm-ms09",
+   "name": "Marriage Set Bed – HFM-MS09",
+   "category": "beds",
+   "short_description": "Statement \"marriage set\" bed with a decorative headboard, cushioned panels and a high-gloss top-shine finish.",
+   "description": "Statement \"marriage set\" bed with a decorative headboard, cushioned panels and a high-gloss top-shine finish. Made by Himalayan Furniture Mart. Contact the store for sizes and finish options.",
+   "images": [
+    "/images/products/hfm/hfm-ms09.jpg",
+    "/images/products/extra/hfm-ms09-detail.jpg",
+    "/images/products/extra/hfm-ms09-card.jpg"
+   ],
+   "badges": [],
+   "seating": null,
+   "specs": [
+    {
+     "label": "Design code",
+     "value": "HFM-MS09"
+    }
+   ]
+  },
+  {
+   "slug": "hfm-ms10",
+   "name": "Marriage Set Bed – HFM-MS10",
+   "category": "beds",
+   "short_description": "Statement \"marriage set\" bed with a decorative headboard, cushioned panels and a high-gloss top-shine finish.",
+   "description": "Statement \"marriage set\" bed with a decorative headboard, cushioned panels and a high-gloss top-shine finish. Made by Himalayan Furniture Mart. Contact the store for sizes and finish options.",
+   "images": [
+    "/images/products/hfm/hfm-ms10.jpg",
+    "/images/products/extra/hfm-ms10-detail.jpg",
+    "/images/products/extra/hfm-ms10-card.jpg"
+   ],
+   "badges": [],
+   "seating": null,
+   "specs": [
+    {
+     "label": "Design code",
+     "value": "HFM-MS10"
+    }
+   ]
+  },
+  {
+   "slug": "hfm-ms11",
+   "name": "Marriage Set Bed – HFM-MS11",
+   "category": "beds",
+   "short_description": "Statement \"marriage set\" bed with a decorative headboard, cushioned panels and a high-gloss top-shine finish.",
+   "description": "Statement \"marriage set\" bed with a decorative headboard, cushioned panels and a high-gloss top-shine finish. Made by Himalayan Furniture Mart. Contact the store for sizes and finish options.",
+   "images": [
+    "/images/products/hfm/hfm-ms11.jpg",
+    "/images/products/extra/hfm-ms11-detail.jpg",
+    "/images/products/extra/hfm-ms11-card.jpg"
+   ],
+   "badges": [],
+   "seating": null,
+   "specs": [
+    {
+     "label": "Design code",
+     "value": "HFM-MS11"
+    }
+   ]
+  },
+  {
+   "slug": "hfm-ms12",
+   "name": "Marriage Set Bed – HFM-MS12",
+   "category": "beds",
+   "short_description": "Statement \"marriage set\" bed with a decorative headboard, cushioned panels and a high-gloss top-shine finish.",
+   "description": "Statement \"marriage set\" bed with a decorative headboard, cushioned panels and a high-gloss top-shine finish. Made by Himalayan Furniture Mart. Contact the store for sizes and finish options.",
+   "images": [
+    "/images/products/hfm/hfm-ms12.jpg",
+    "/images/products/extra/hfm-ms12-detail.jpg",
+    "/images/products/extra/hfm-ms12-card.jpg"
+   ],
+   "badges": [],
+   "seating": null,
+   "specs": [
+    {
+     "label": "Design code",
+     "value": "HFM-MS12"
+    }
+   ]
+  },
+  {
+   "slug": "hfm-ms13",
+   "name": "Marriage Set Bed – HFM-MS13",
+   "category": "beds",
+   "short_description": "Statement \"marriage set\" bed with a decorative headboard, cushioned panels and a high-gloss top-shine finish.",
+   "description": "Statement \"marriage set\" bed with a decorative headboard, cushioned panels and a high-gloss top-shine finish. Made by Himalayan Furniture Mart. Contact the store for sizes and finish options.",
+   "images": [
+    "/images/products/hfm/hfm-ms13.jpg",
+    "/images/products/extra/hfm-ms13-detail.jpg",
+    "/images/products/extra/hfm-ms13-card.jpg"
+   ],
+   "badges": [],
+   "seating": null,
+   "specs": [
+    {
+     "label": "Design code",
+     "value": "HFM-MS13"
+    }
+   ]
+  },
+  {
+   "slug": "hfm-ms14",
+   "name": "Marriage Set Bed – HFM-MS14",
+   "category": "beds",
+   "short_description": "Statement \"marriage set\" bed with a decorative headboard, cushioned panels and a high-gloss top-shine finish.",
+   "description": "Statement \"marriage set\" bed with a decorative headboard, cushioned panels and a high-gloss top-shine finish. Made by Himalayan Furniture Mart. Contact the store for sizes and finish options.",
+   "images": [
+    "/images/products/hfm/hfm-ms14.jpg",
+    "/images/products/hfm/hfm-ms14-2.jpg",
+    "/images/products/extra/hfm-ms14-detail.jpg",
+    "/images/products/extra/hfm-ms14-card.jpg"
+   ],
+   "badges": [],
+   "seating": null,
+   "specs": [
+    {
+     "label": "Design code",
+     "value": "HFM-MS14"
+    }
+   ]
+  },
+  {
+   "slug": "hfm-ms15",
+   "name": "Marriage Set Bed – HFM-MS15",
+   "category": "beds",
+   "short_description": "Statement \"marriage set\" bed with a decorative headboard, cushioned panels and a high-gloss top-shine finish.",
+   "description": "Statement \"marriage set\" bed with a decorative headboard, cushioned panels and a high-gloss top-shine finish. Made by Himalayan Furniture Mart. Contact the store for sizes and finish options.",
+   "images": [
+    "/images/products/hfm/hfm-ms15.jpg",
+    "/images/products/hfm/hfm-ms15-2.jpg",
+    "/images/products/extra/hfm-ms15-detail.jpg",
+    "/images/products/extra/hfm-ms15-card.jpg"
+   ],
+   "badges": [],
+   "seating": null,
+   "specs": [
+    {
+     "label": "Design code",
+     "value": "HFM-MS15"
+    }
+   ]
+  },
+  {
+   "slug": "hfm-ms16",
+   "name": "Marriage Set Bed – HFM-MS16",
+   "category": "beds",
+   "short_description": "Statement \"marriage set\" bed with a decorative headboard, cushioned panels and a high-gloss top-shine finish.",
+   "description": "Statement \"marriage set\" bed with a decorative headboard, cushioned panels and a high-gloss top-shine finish. Made by Himalayan Furniture Mart. Contact the store for sizes and finish options.",
+   "images": [
+    "/images/products/hfm/hfm-ms16.jpg",
+    "/images/products/extra/hfm-ms16-card.jpg"
+   ],
+   "badges": [],
+   "seating": null,
+   "specs": [
+    {
+     "label": "Design code",
+     "value": "HFM-MS16"
+    }
+   ]
+  },
+  {
+   "slug": "hfm-ms17",
+   "name": "Marriage Set Bed – HFM-MS17",
+   "category": "beds",
+   "short_description": "Statement \"marriage set\" bed with a decorative headboard, cushioned panels and a high-gloss top-shine finish.",
+   "description": "Statement \"marriage set\" bed with a decorative headboard, cushioned panels and a high-gloss top-shine finish. Made by Himalayan Furniture Mart. Contact the store for sizes and finish options.",
+   "images": [
+    "/images/products/hfm/hfm-ms17.jpg",
+    "/images/products/extra/hfm-ms17-detail.jpg",
+    "/images/products/extra/hfm-ms17-card.jpg"
+   ],
+   "badges": [],
+   "seating": null,
+   "specs": [
+    {
+     "label": "Design code",
+     "value": "HFM-MS17"
+    }
+   ]
+  },
+  {
+   "slug": "hfm-ms18",
+   "name": "Marriage Set Bed – HFM-MS18",
+   "category": "beds",
+   "short_description": "Statement \"marriage set\" bed with a decorative headboard, cushioned panels and a high-gloss top-shine finish.",
+   "description": "Statement \"marriage set\" bed with a decorative headboard, cushioned panels and a high-gloss top-shine finish. Made by Himalayan Furniture Mart. Contact the store for sizes and finish options.",
+   "images": [
+    "/images/products/hfm/hfm-ms18.jpg",
+    "/images/products/extra/hfm-ms18-detail.jpg",
+    "/images/products/extra/hfm-ms18-card.jpg"
+   ],
+   "badges": [],
+   "seating": null,
+   "specs": [
+    {
+     "label": "Design code",
+     "value": "HFM-MS18"
+    }
+   ]
+  },
+  {
+   "slug": "hfm-ms19",
+   "name": "Marriage Set Bed – HFM-MS19",
+   "category": "beds",
+   "short_description": "Statement \"marriage set\" bed with a decorative headboard, cushioned panels and a high-gloss top-shine finish.",
+   "description": "Statement \"marriage set\" bed with a decorative headboard, cushioned panels and a high-gloss top-shine finish. Made by Himalayan Furniture Mart. Contact the store for sizes and finish options.",
+   "images": [
+    "/images/products/hfm/hfm-ms19.jpg",
+    "/images/products/extra/hfm-ms19-detail.jpg",
+    "/images/products/extra/hfm-ms19-card.jpg"
+   ],
+   "badges": [],
+   "seating": null,
+   "specs": [
+    {
+     "label": "Design code",
+     "value": "HFM-MS19"
+    }
+   ]
+  },
+  {
+   "slug": "hfm-ms20",
+   "name": "Marriage Set Bed – HFM-MS20",
+   "category": "beds",
+   "short_description": "Statement \"marriage set\" bed with a decorative headboard, cushioned panels and a high-gloss top-shine finish.",
+   "description": "Statement \"marriage set\" bed with a decorative headboard, cushioned panels and a high-gloss top-shine finish. Made by Himalayan Furniture Mart. Contact the store for sizes and finish options.",
+   "images": [
+    "/images/products/hfm/hfm-ms20.jpg",
+    "/images/products/extra/hfm-ms20-detail.jpg",
+    "/images/products/extra/hfm-ms20-card.jpg"
+   ],
+   "badges": [],
+   "seating": null,
+   "specs": [
+    {
+     "label": "Design code",
+     "value": "HFM-MS20"
+    }
+   ]
+  },
+  {
+   "slug": "hfm-ms21",
+   "name": "Marriage Set Bed – HFM-MS21",
+   "category": "beds",
+   "short_description": "Statement \"marriage set\" bed with a decorative headboard, cushioned panels and a high-gloss top-shine finish.",
+   "description": "Statement \"marriage set\" bed with a decorative headboard, cushioned panels and a high-gloss top-shine finish. Made by Himalayan Furniture Mart. Contact the store for sizes and finish options.",
+   "images": [
+    "/images/products/hfm/hfm-ms21.jpg",
+    "/images/products/extra/hfm-ms21-detail.jpg",
+    "/images/products/extra/hfm-ms21-card.jpg"
+   ],
+   "badges": [],
+   "seating": null,
+   "specs": [
+    {
+     "label": "Design code",
+     "value": "HFM-MS21"
+    }
+   ]
+  },
+  {
+   "slug": "hfm-ms22",
+   "name": "Marriage Set Bed – HFM-MS22",
+   "category": "beds",
+   "short_description": "Statement \"marriage set\" bed with a decorative headboard, cushioned panels and a high-gloss top-shine finish.",
+   "description": "Statement \"marriage set\" bed with a decorative headboard, cushioned panels and a high-gloss top-shine finish. Made by Himalayan Furniture Mart. Contact the store for sizes and finish options.",
+   "images": [
+    "/images/products/hfm/hfm-ms22.jpg",
+    "/images/products/extra/hfm-ms22-detail.jpg",
+    "/images/products/extra/hfm-ms22-card.jpg"
+   ],
+   "badges": [],
+   "seating": null,
+   "specs": [
+    {
+     "label": "Design code",
+     "value": "HFM-MS22"
+    }
+   ]
+  },
+  {
+   "slug": "hfm-ms23",
+   "name": "Marriage Set Bed – HFM-MS23",
+   "category": "beds",
+   "short_description": "Statement \"marriage set\" bed with a decorative headboard, cushioned panels and a high-gloss top-shine finish.",
+   "description": "Statement \"marriage set\" bed with a decorative headboard, cushioned panels and a high-gloss top-shine finish. Made by Himalayan Furniture Mart. Contact the store for sizes and finish options.",
+   "images": [
+    "/images/products/hfm/hfm-ms23.jpg",
+    "/images/products/extra/hfm-ms23-detail.jpg",
+    "/images/products/extra/hfm-ms23-card.jpg"
+   ],
+   "badges": [],
+   "seating": null,
+   "specs": [
+    {
+     "label": "Design code",
+     "value": "HFM-MS23"
+    }
+   ]
+  },
+  {
+   "slug": "hfm-ms24",
+   "name": "Marriage Set Bed – HFM-MS24",
+   "category": "beds",
+   "short_description": "Statement \"marriage set\" bed with a decorative headboard, cushioned panels and a high-gloss top-shine finish.",
+   "description": "Statement \"marriage set\" bed with a decorative headboard, cushioned panels and a high-gloss top-shine finish. Made by Himalayan Furniture Mart. Contact the store for sizes and finish options.",
+   "images": [
+    "/images/products/hfm/hfm-ms24.jpg",
+    "/images/products/extra/hfm-ms24-detail.jpg",
+    "/images/products/extra/hfm-ms24-card.jpg"
+   ],
+   "badges": [],
+   "seating": null,
+   "specs": [
+    {
+     "label": "Design code",
+     "value": "HFM-MS24"
+    }
+   ]
+  },
+  {
+   "slug": "hfm-ms25",
+   "name": "Marriage Set Bed – HFM-MS25",
+   "category": "beds",
+   "short_description": "Statement \"marriage set\" bed with a decorative headboard, cushioned panels and a high-gloss top-shine finish.",
+   "description": "Statement \"marriage set\" bed with a decorative headboard, cushioned panels and a high-gloss top-shine finish. Made by Himalayan Furniture Mart. Contact the store for sizes and finish options.",
+   "images": [
+    "/images/products/hfm/hfm-ms25.jpg",
+    "/images/products/extra/hfm-ms25-detail.jpg",
+    "/images/products/extra/hfm-ms25-card.jpg"
+   ],
+   "badges": [],
+   "seating": null,
+   "specs": [
+    {
+     "label": "Design code",
+     "value": "HFM-MS25"
+    }
+   ]
+  },
+  {
+   "slug": "hfm-ms26",
+   "name": "Marriage Set Bed – HFM-MS26",
+   "category": "beds",
+   "short_description": "Statement \"marriage set\" bed with a decorative headboard, cushioned panels and a high-gloss top-shine finish.",
+   "description": "Statement \"marriage set\" bed with a decorative headboard, cushioned panels and a high-gloss top-shine finish. Made by Himalayan Furniture Mart. Contact the store for sizes and finish options.",
+   "images": [
+    "/images/products/hfm/hfm-ms26.jpg",
+    "/images/products/extra/hfm-ms26-card.jpg"
+   ],
+   "badges": [],
+   "seating": null,
+   "specs": [
+    {
+     "label": "Design code",
+     "value": "HFM-MS26"
+    }
+   ]
+  },
+  {
+   "slug": "hfm-wd01",
+   "name": "Wardrobe – HFM-WD01",
+   "category": "wardrobes",
+   "short_description": "Hinged-door wardrobe with shelves and hanging space.",
+   "description": "Hinged-door wardrobe with shelves and hanging space. Made by Himalayan Furniture Mart. Contact the store for sizes and finish options.",
+   "images": [
+    "/images/products/hfm/hfm-wd01.jpg",
+    "/images/products/hfm/hfm-wd01-2.jpg",
+    "/images/products/extra/hfm-wd01-detail.jpg",
+    "/images/products/extra/hfm-wd01-card.jpg"
+   ],
+   "badges": [],
+   "seating": null,
+   "specs": [
+    {
+     "label": "Design code",
+     "value": "HFM-WD01"
+    }
+   ]
+  },
+  {
+   "slug": "hfm-wd02",
+   "name": "Wardrobe – HFM-WD02",
+   "category": "wardrobes",
+   "short_description": "Hinged-door wardrobe with shelves and hanging space.",
+   "description": "Hinged-door wardrobe with shelves and hanging space. Made by Himalayan Furniture Mart. Contact the store for sizes and finish options.",
+   "images": [
+    "/images/products/hfm/hfm-wd02.jpg",
+    "/images/products/hfm/hfm-wd02-2.jpg",
+    "/images/products/extra/hfm-wd02-detail.jpg",
+    "/images/products/extra/hfm-wd02-card.jpg"
+   ],
+   "badges": [],
+   "seating": null,
+   "specs": [
+    {
+     "label": "Design code",
+     "value": "HFM-WD02"
+    }
+   ]
+  },
+  {
+   "slug": "hfm-wd03",
+   "name": "Wardrobe – HFM-WD03",
+   "category": "wardrobes",
+   "short_description": "Hinged-door wardrobe with shelves and hanging space.",
+   "description": "Hinged-door wardrobe with shelves and hanging space. Made by Himalayan Furniture Mart. Contact the store for sizes and finish options.",
+   "images": [
+    "/images/products/hfm/hfm-wd03.jpg",
+    "/images/products/extra/hfm-wd03-card.jpg"
+   ],
+   "badges": [],
+   "seating": null,
+   "specs": [
+    {
+     "label": "Design code",
+     "value": "HFM-WD03"
+    }
+   ]
+  },
+  {
+   "slug": "hfm-wd04",
+   "name": "Wardrobe – HFM-WD04",
+   "category": "wardrobes",
+   "short_description": "Hinged-door wardrobe with shelves and hanging space.",
+   "description": "Hinged-door wardrobe with shelves and hanging space. Made by Himalayan Furniture Mart. Contact the store for sizes and finish options.",
+   "images": [
+    "/images/products/hfm/hfm-wd04.jpg",
+    "/images/products/extra/hfm-wd04-detail.jpg",
+    "/images/products/extra/hfm-wd04-card.jpg"
+   ],
+   "badges": [],
+   "seating": null,
+   "specs": [
+    {
+     "label": "Design code",
+     "value": "HFM-WD04"
+    }
+   ]
+  },
+  {
+   "slug": "hfm-wd05",
+   "name": "Wardrobe – HFM-WD05",
+   "category": "wardrobes",
+   "short_description": "Hinged-door wardrobe with shelves and hanging space.",
+   "description": "Hinged-door wardrobe with shelves and hanging space. Made by Himalayan Furniture Mart. Contact the store for sizes and finish options.",
+   "images": [
+    "/images/products/hfm/hfm-wd05.jpg",
+    "/images/products/extra/hfm-wd05-detail.jpg",
+    "/images/products/extra/hfm-wd05-card.jpg"
+   ],
+   "badges": [],
+   "seating": null,
+   "specs": [
+    {
+     "label": "Design code",
+     "value": "HFM-WD05"
+    }
+   ]
+  },
+  {
+   "slug": "hfm-wd06",
+   "name": "Wardrobe – HFM-WD06",
+   "category": "wardrobes",
+   "short_description": "Hinged-door wardrobe with shelves and hanging space.",
+   "description": "Hinged-door wardrobe with shelves and hanging space. Made by Himalayan Furniture Mart. Contact the store for sizes and finish options.",
+   "images": [
+    "/images/products/hfm/hfm-wd06.jpg",
+    "/images/products/extra/hfm-wd06-detail.jpg",
+    "/images/products/extra/hfm-wd06-card.jpg"
+   ],
+   "badges": [],
+   "seating": null,
+   "specs": [
+    {
+     "label": "Design code",
+     "value": "HFM-WD06"
+    }
+   ]
+  },
+  {
+   "slug": "hfm-wd07",
+   "name": "Wardrobe – HFM-WD07",
+   "category": "wardrobes",
+   "short_description": "Hinged-door wardrobe with shelves and hanging space.",
+   "description": "Hinged-door wardrobe with shelves and hanging space. Made by Himalayan Furniture Mart. Contact the store for sizes and finish options.",
+   "images": [
+    "/images/products/hfm/hfm-wd07.jpg",
+    "/images/products/extra/hfm-wd07-detail.jpg",
+    "/images/products/extra/hfm-wd07-card.jpg"
+   ],
+   "badges": [],
+   "seating": null,
+   "specs": [
+    {
+     "label": "Design code",
+     "value": "HFM-WD07"
+    }
+   ]
+  },
+  {
+   "slug": "hfm-wd08",
+   "name": "Wardrobe – HFM-WD08",
+   "category": "wardrobes",
+   "short_description": "Hinged-door wardrobe with shelves and hanging space.",
+   "description": "Hinged-door wardrobe with shelves and hanging space. Made by Himalayan Furniture Mart. Contact the store for sizes and finish options.",
+   "images": [
+    "/images/products/hfm/hfm-wd08.jpg",
+    "/images/products/extra/hfm-wd08-detail.jpg",
+    "/images/products/extra/hfm-wd08-card.jpg"
+   ],
+   "badges": [],
+   "seating": null,
+   "specs": [
+    {
+     "label": "Design code",
+     "value": "HFM-WD08"
+    }
+   ]
+  },
+  {
+   "slug": "hfm-wd09",
+   "name": "Wardrobe – HFM-WD09",
+   "category": "wardrobes",
+   "short_description": "Hinged-door wardrobe with shelves and hanging space.",
+   "description": "Hinged-door wardrobe with shelves and hanging space. Made by Himalayan Furniture Mart. Contact the store for sizes and finish options.",
+   "images": [
+    "/images/products/hfm/hfm-wd09.jpg",
+    "/images/products/extra/hfm-wd09-detail.jpg",
+    "/images/products/extra/hfm-wd09-card.jpg"
+   ],
+   "badges": [],
+   "seating": null,
+   "specs": [
+    {
+     "label": "Design code",
+     "value": "HFM-WD09"
+    }
+   ]
+  },
+  {
+   "slug": "hfm-wd10",
+   "name": "Wardrobe – HFM-WD10",
+   "category": "wardrobes",
+   "short_description": "Hinged-door wardrobe with shelves and hanging space.",
+   "description": "Hinged-door wardrobe with shelves and hanging space. Made by Himalayan Furniture Mart. Contact the store for sizes and finish options.",
+   "images": [
+    "/images/products/hfm/hfm-wd10.jpg",
+    "/images/products/extra/hfm-wd10-detail.jpg",
+    "/images/products/extra/hfm-wd10-card.jpg"
+   ],
+   "badges": [],
+   "seating": null,
+   "specs": [
+    {
+     "label": "Design code",
+     "value": "HFM-WD10"
+    }
+   ]
+  },
+  {
+   "slug": "hfm-wd11",
+   "name": "Wardrobe – HFM-WD11",
+   "category": "wardrobes",
+   "short_description": "Hinged-door wardrobe with shelves and hanging space.",
+   "description": "Hinged-door wardrobe with shelves and hanging space. Made by Himalayan Furniture Mart. Contact the store for sizes and finish options.",
+   "images": [
+    "/images/products/hfm/hfm-wd11.jpg",
+    "/images/products/extra/hfm-wd11-detail.jpg",
+    "/images/products/extra/hfm-wd11-card.jpg"
+   ],
+   "badges": [],
+   "seating": null,
+   "specs": [
+    {
+     "label": "Design code",
+     "value": "HFM-WD11"
+    }
+   ]
+  },
+  {
+   "slug": "hfm-wd12",
+   "name": "Wardrobe – HFM-WD12",
+   "category": "wardrobes",
+   "short_description": "Hinged-door wardrobe with shelves and hanging space.",
+   "description": "Hinged-door wardrobe with shelves and hanging space. Made by Himalayan Furniture Mart. Contact the store for sizes and finish options.",
+   "images": [
+    "/images/products/hfm/hfm-wd12.jpg",
+    "/images/products/extra/hfm-wd12-detail.jpg",
+    "/images/products/extra/hfm-wd12-card.jpg"
+   ],
+   "badges": [],
+   "seating": null,
+   "specs": [
+    {
+     "label": "Design code",
+     "value": "HFM-WD12"
+    }
+   ]
+  },
+  {
+   "slug": "hfm-wd13",
+   "name": "Wardrobe – HFM-WD13",
+   "category": "wardrobes",
+   "short_description": "Hinged-door wardrobe with shelves and hanging space.",
+   "description": "Hinged-door wardrobe with shelves and hanging space. Made by Himalayan Furniture Mart. Contact the store for sizes and finish options.",
+   "images": [
+    "/images/products/hfm/hfm-wd13.jpg",
+    "/images/products/extra/hfm-wd13-detail.jpg",
+    "/images/products/extra/hfm-wd13-card.jpg"
+   ],
+   "badges": [],
+   "seating": null,
+   "specs": [
+    {
+     "label": "Design code",
+     "value": "HFM-WD13"
+    }
+   ]
+  },
+  {
+   "slug": "hfm-wd14",
+   "name": "Wardrobe – HFM-WD14",
+   "category": "wardrobes",
+   "short_description": "Hinged-door wardrobe with shelves and hanging space.",
+   "description": "Hinged-door wardrobe with shelves and hanging space. Made by Himalayan Furniture Mart. Contact the store for sizes and finish options.",
+   "images": [
+    "/images/products/hfm/hfm-wd14.jpg",
+    "/images/products/extra/hfm-wd14-detail.jpg",
+    "/images/products/extra/hfm-wd14-card.jpg"
+   ],
+   "badges": [],
+   "seating": null,
+   "specs": [
+    {
+     "label": "Design code",
+     "value": "HFM-WD14"
+    }
+   ]
+  },
+  {
+   "slug": "hfm-wd15",
+   "name": "Wardrobe – HFM-WD15",
+   "category": "wardrobes",
+   "short_description": "Hinged-door wardrobe with shelves and hanging space.",
+   "description": "Hinged-door wardrobe with shelves and hanging space. Made by Himalayan Furniture Mart. Contact the store for sizes and finish options.",
+   "images": [
+    "/images/products/hfm/hfm-wd15.jpg",
+    "/images/products/extra/hfm-wd15-detail.jpg",
+    "/images/products/extra/hfm-wd15-card.jpg"
+   ],
+   "badges": [],
+   "seating": null,
+   "specs": [
+    {
+     "label": "Design code",
+     "value": "HFM-WD15"
+    }
+   ]
+  },
+  {
+   "slug": "hfm-wd16",
+   "name": "Wardrobe – HFM-WD16",
+   "category": "wardrobes",
+   "short_description": "Hinged-door wardrobe with shelves and hanging space.",
+   "description": "Hinged-door wardrobe with shelves and hanging space. Made by Himalayan Furniture Mart. Contact the store for sizes and finish options.",
+   "images": [
+    "/images/products/hfm/hfm-wd16.jpg",
+    "/images/products/extra/hfm-wd16-detail.jpg",
+    "/images/products/extra/hfm-wd16-card.jpg"
+   ],
+   "badges": [],
+   "seating": null,
+   "specs": [
+    {
+     "label": "Design code",
+     "value": "HFM-WD16"
+    }
+   ]
+  },
+  {
+   "slug": "hfm-cb20",
+   "name": "Classic Polished Bed – Wave Tile (HFM-CB20)",
+   "category": "beds",
+   "short_description": "Polished wooden bed with a wave-top headboard and matching footboard inlaid with cream and peach tiles, in a high-gloss finish.",
+   "description": "Polished wooden bed with a wave-top headboard and matching footboard inlaid with cream and peach tiles, in a high-gloss finish. Made by Himalayan Furniture Mart. Contact the store for sizes and finish options.",
+   "images": [
+    "/images/products/hfm/hfm-cb20.jpg",
+    "/images/products/hfm/hfm-cb20-2.jpg",
+    "/images/products/extra/hfm-cb20-detail.jpg",
+    "/images/products/extra/hfm-cb20-card.jpg"
+   ],
+   "badges": [],
+   "seating": null,
+   "specs": [
+    {
+     "label": "Design code",
+     "value": "HFM-CB20"
+    }
+   ]
+  }
+ ]
+}

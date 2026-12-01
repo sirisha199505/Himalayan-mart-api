@@ -5,9 +5,16 @@ class App::Services::Products < App::Services::Base
     return_success(filtered(model.order(Sequel.desc(:created_at))).all.map(&:to_pos))
   end
 
-  # Public storefront dataset: active only + the same search/category filters.
+  # Public storefront dataset: on-store, priced products only (the shop is
+  # buy-online, so an unpriced product has nothing to offer) + the same
+  # search/category filters.
   def public_ds
-    filtered(model.where(active: true).order(Sequel.desc(:created_at)))
+    filtered(storefront.order(Sequel.desc(:created_at)))
+  end
+
+  def public_get_by_slug(slug)
+    row = storefront.first(slug: slug)
+    row ? return_success(row.to_pos) : return_errors!('Not found', 404)
   end
 
   def create
@@ -21,6 +28,10 @@ class App::Services::Products < App::Services::Base
   end
 
   private
+
+  def storefront
+    model.where(active: true).where { price > 0 }
+  end
 
   def with_clean_specs(data)
     return data unless data.key?(:specs)
@@ -38,7 +49,7 @@ class App::Services::Products < App::Services::Base
     { save: [
       :slug, :name, :category, :price, :mrp, :rating, :reviews,
       :short_description, :description, :warranty, :seating, :weight,
-      :stock, :in_stock, :best_seller, :is_new,
+      :stock, :in_stock, :best_seller, :is_new, :active,
       :images, :materials, :colors, :dimensions, :badges, :specs
     ] }
   end

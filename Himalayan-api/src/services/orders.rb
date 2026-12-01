@@ -6,7 +6,7 @@ class App::Services::Orders < App::Services::Base
 
   # Payment states. 'created' and 'failed' are abandoned Razorpay attempts;
   # only 'paid' (and 'cod_pending' once collected) count as revenue.
-  PAYMENT_STATUSES = %w[paid cod_pending created failed].freeze
+  PAYMENT_STATUSES = %w[paid cod_pending created failed test].freeze
 
   def list
     return_success(filtered(base_ds).all.map(&:to_pos))

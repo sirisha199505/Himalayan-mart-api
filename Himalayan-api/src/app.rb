@@ -27,6 +27,31 @@ module App
       ENV.fetch('DB_URL') { raise "DB_URL environment variable is required" }
     end
 
+    # Public storefront origin — used in emailed links (password reset).
+    def storefront_url
+      (ENV['STOREFRONT_URL'] || 'http://localhost:3000').to_s.chomp('/')
+    end
+
+    def razorpay_key_id
+      ENV['RAZORPAY_KEY_ID'].to_s.strip
+    end
+
+    def razorpay_key_secret
+      ENV['RAZORPAY_KEY_SECRET'].to_s.strip
+    end
+
+    def razorpay_configured?
+      !razorpay_key_id.empty? && !razorpay_key_secret.empty?
+    end
+
+    # Local testing without a gateway: orders are placed as unpaid TEST
+    # orders so the confirmation / tracking flow can be exercised. Needs
+    # PAYMENT_TEST_MODE=true AND a development environment — production
+    # (RACK_ENV=production, as the Dockerfile sets) can never enable it.
+    def payment_test_mode?
+      development? && ENV['PAYMENT_TEST_MODE'].to_s.strip.downcase == 'true'
+    end
+
     def load!
       # First connect to the database
       connect_to_database

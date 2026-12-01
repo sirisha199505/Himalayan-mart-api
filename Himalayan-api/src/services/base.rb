@@ -218,9 +218,9 @@ class App::Services::Base
   # forge a verified payment. The order/payment ids stay — accounts staff need
   # those to reconcile against the Razorpay dashboard.
   EXPORT_BLOCKLIST = %i[
-    encoded_password current_session_id reset_token reset_sent_at
+    encoded_password password_digest current_session_id reset_token reset_sent_at
     device_uuid tokens authorization permissions created_ip updated_ip
-    razorpay_signature
+    razorpay_signature gateway_signature
   ].freeze
 
   def export_columns

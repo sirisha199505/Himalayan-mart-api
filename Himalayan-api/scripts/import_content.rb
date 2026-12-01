@@ -1,9 +1,9 @@
 #!/usr/bin/env ruby
 # Import storefront content (exported by the UI's scripts/export-content.mjs)
-# into the DB. Sluggable entities upsert by slug; gallery/faqs (no slug) are
+# into the DB. Categories upsert by slug; faqs (no slug) are
 # replaced wholesale. Usage:
 #   RBENV_VERSION=3.4.1 bundle exec ruby scripts/import_content.rb [names...]
-# Default names: categories blogs case-studies stories gallery faqs
+# Default names: categories faqs
 require 'bundler/setup'
 Bundler.require(:default)
 require 'json'
@@ -14,10 +14,6 @@ M = App::Models
 # name => [model, strategy]
 SPEC = {
   'categories'   => [M::Category,    :slug],
-  'blogs'        => [M::BlogPost,    :slug],
-  'case-studies' => [M::CaseStudy,   :slug],
-  'stories'      => [M::Story,       :slug],
-  'gallery'      => [M::GalleryItem, :replace],
   'faqs'         => [M::Faq,         :replace]
 }.freeze
 

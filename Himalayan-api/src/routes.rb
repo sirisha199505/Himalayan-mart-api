@@ -66,10 +66,30 @@ class App::Routes < Roda
       # Public store settings for the storefront (whitelisted, no auth)
       r.get('store-info') { Settings[r].public_info }
 
-      # Public guest checkout — Cash on Delivery only (no auth — storefront shoppers)
+      # Storefront shopper accounts. These authenticate with a *customer*
+      # token (App::CustomerAuth), never a staff one, so they sit above
+      # auth_required! and check the shopper themselves.
+      r.on 'account' do
+        r.post('register')        { Account[r].register }
+        r.post('login')           { Account[r].login }
+        r.post('forgot-password') { Account[r].forgot_password }
+        r.post('reset-password')  { Account[r].reset_password }
+        r.get('me')               { Account[r].me }
+        r.on 'orders' do
+          r.get(String) { |code| Account[r].order(code) }
+          r.get         { Account[r].orders }
+        end
+      end
+
+      # AI-chat transcripts from the storefront's chat server (shared key,
+      # checked in the service — not a shopper or staff token).
+      r.post('chat-log') { ChatLogs[r].record }
+
+      # Checkout — signed-in shoppers, online payment via Razorpay.
       r.on 'checkout' do
-        r.post('cod')  { Checkout[r].place_cod }
-        r.get('order') { Checkout[r].show }
+        r.post('create-order') { Checkout[r].create_order }
+        r.post('verify')       { Checkout[r].verify }
+        r.get('order')         { Checkout[r].show }
       end
 
       # Public storefront reads (no auth). GET-only, active-only.
@@ -82,24 +102,7 @@ class App::Routes < Roda
           r.get('slug', String) { |s| Categories[r].public_get_by_slug(s) }
           r.get { Categories[r].public_list }
         end
-        r.on('blogs') do
-          r.get('slug', String) { |s| Blogs[r].public_get_by_slug(s) }
-          r.get { Blogs[r].public_list }
-        end
-        r.on('case-studies') do
-          r.get('slug', String) { |s| CaseStudies[r].public_get_by_slug(s) }
-          r.get { CaseStudies[r].public_list }
-        end
-        r.on('stories') do
-          r.get('slug', String) { |s| Stories[r].public_get_by_slug(s) }
-          r.get { Stories[r].public_list }
-        end
-        r.on('collections') do
-          r.get('slug', String) { |s| Collections[r].public_get_by_slug(s) }
-          r.get { Collections[r].public_list }
-        end
         # No slug column — list only.
-        r.on('gallery')   { r.get { GalleryItems[r].public_list } }
         r.on('faqs')      { r.get { Faqs[r].public_list } }
         r.on('locations') { r.get { Locations[r].public_list } }
         # Page titles/descriptions for the storefront's <head>. Without this the
@@ -136,19 +139,15 @@ class App::Routes < Roda
       begin
         r.on('products')      { guarded_crud('products', Products, r) }
         r.on('categories')    { guarded_crud('categories', Categories, r) }
-        r.on('gallery')       { guarded_crud('gallery', GalleryItems, r) }
         r.on('faqs')          { guarded_crud('faqs', Faqs, r) }
         r.on('locations')     { guarded_crud('locations', Locations, r) }
-        r.on('blogs')         { guarded_crud('blogs', Blogs, r) }
-        r.on('case-studies')  { guarded_crud('case-studies', CaseStudies, r) }
-        r.on('stories')       { guarded_crud('stories', Stories, r) }
         r.on('testimonials')  { guarded_crud('testimonials', Testimonials, r) }
-        r.on('collections')   { guarded_crud('collections', Collections, r) }
         r.on 'seo' do
           r.get('pages') { permit!('seo', 'view'); Seos[r].pages }
           guarded_crud('seo', Seos, r)
         end
         r.on('leads')         { guarded_crud('leads', Leads, r) }
+        r.on('chats')         { guarded_crud('chats', ChatLogs, r, only: 'RLD') }
         r.on('orders')        { guarded_crud('orders', Orders, r) }
         r.on('customers')     { guarded_crud('customers', Customers, r) }
 
