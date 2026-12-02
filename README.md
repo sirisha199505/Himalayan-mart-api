@@ -50,6 +50,10 @@ src/
    | `AWS_REGION` | S3 region (default `ap-south-1`) |
    | `AWS_S3_BUCKET` | S3 bucket name |
 
+   Images uploaded in the admin panel are stored in this bucket under
+   `images/uploads/YYYY/MM/` (see `src/lib/image_store.rb`); the database keeps
+   only their links. The bucket must allow public read of `images/*`.
+
 3. Load the settings into your terminal: `set -a; source .env; set +a`
 4. Update the database: `rake db:migrate`
 5. Start the API: `bundle exec puma -p 9292` (runs on http://localhost:9292)

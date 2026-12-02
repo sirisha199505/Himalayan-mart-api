@@ -42,7 +42,17 @@ class App::Services::Base
       data[key] = data[key].map {|d| d.slice(*allowed[:flds][key])}
     end
 
-    data
+    store_uploaded_images(data)
+  end
+
+  # Images uploaded from the admin panel arrive as data: URLs; move them to S3
+  # and keep only the link. Staff only, so public forms can't fill the bucket.
+  def store_uploaded_images(data)
+    return data unless current_user
+
+    App::ImageStore.externalize(data)
+  rescue App::ImageStore::Error => e
+    return_errors!(e.message, 422)
   end
 
   def authorize!(*roles)
