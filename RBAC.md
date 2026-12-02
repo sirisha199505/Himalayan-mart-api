@@ -98,10 +98,7 @@ Independent of roles, `Services::Users` refuses to:
 - deactivate, delete, or change the role on **your own** account, and
 - remove the **last active full-access user**.
 
-## Seeding a user
+## Adding a user
 
-```
-ruby scripts/seed_admin.rb "Name" email@example.com password warehouse_manager
-```
-
-The role argument takes an id or a slug; run with an unknown one to list them.
+Sign in to the admin panel as a full-access user and open **User Management**
+to add staff and choose their role.

@@ -26,18 +26,6 @@ src/
   helpers/           Login / current-user checks used by the routes
   lib/               Shared tools: email sending, permissions list,
                        customer login, SEO pages, small plugins
-
-scripts/             One-off tools, run by hand (not part of the live app)
-  serve.sh           Run the API locally
-  seed_admin.rb      Create or update an admin login
-  seed_store.rb      Fill an empty database with starter data
-  import_*.rb        Load products / categories / FAQs from scripts/data/
-  data/              JSON files exported from the website for importing
-  preview_order_emails.rb   Save the order emails as HTML to check their look
-  test_email.rb      Send a test email
-  tasks.rb           Generator for new model files
-
-.github/workflows/   keep-warm job: pings the API so the free host doesn't sleep
 ```
 
 **How a request flows:** URL → `src/routes.rb` → a file in `src/services/`
@@ -59,11 +47,11 @@ scripts/             One-off tools, run by hand (not part of the live app)
    | `PAYMENT_TEST_MODE` | `true` to use Razorpay test payments |
    | `STOREFRONT_URL` | Website address, used in email links |
 
-3. Update the database: `bundle exec rake db:migrate`
-4. Start the API: `scripts/serve.sh` (runs on http://localhost:9292)
+3. Load the settings into your terminal: `set -a; source .env; set +a`
+4. Update the database: `rake db:migrate`
+5. Start the API: `bundle exec puma -p 9292` (runs on http://localhost:9292)
 
-Create an admin login with
-`bundle exec ruby scripts/seed_admin.rb "Full Name" email@example.com password`.
+Staff logins are added in the admin panel under **User Management**.
 
 ## Changing the database
 

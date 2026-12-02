@@ -56,22 +56,6 @@ rescue StandardError
 end
 
 
-require 'optparse'
-
-
-namespace :create do
-  desc "Creates Model"
-  task :models do
-    models = []
-    OptionParser.new do |opts|
-      opts.banner = "Usage: rake create:models [options]"
-      opts.on("-n", "--names ARG", String) { |str| models += str.split(',') }
-    end.parse!
-    puts models
-    exit
-  end
-end
-
 # Usage: rake db:migrate            (DB_URL is read from .env, or the real env)
 # Rollback to a version: rake db:migrate[4]   — 0 unwinds everything
 # Override the target DB: DB_URL="postgres://…" rake db:migrate
