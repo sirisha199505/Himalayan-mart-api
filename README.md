@@ -46,6 +46,9 @@ src/
    | `RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET` | Payment gateway keys |
    | `PAYMENT_TEST_MODE` | `true` to use Razorpay test payments |
    | `STOREFRONT_URL` | Website address, used in email links |
+   | `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY` | Amazon S3 access keys |
+   | `AWS_REGION` | S3 region (default `ap-south-1`) |
+   | `AWS_S3_BUCKET` | S3 bucket name |
 
 3. Load the settings into your terminal: `set -a; source .env; set +a`
 4. Update the database: `rake db:migrate`
