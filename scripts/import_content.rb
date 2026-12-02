@@ -21,7 +21,7 @@ names = ARGV.empty? ? SPEC.keys : ARGV
 names.each do |name|
   model, strategy = SPEC[name]
   abort "Unknown content set: #{name}" unless model
-  path = File.join(App.root, 'scripts', "#{name}.json")
+  path = File.join(App.root, 'scripts', 'data', "#{name}.json")
   next puts("skip #{name}: #{path} not found") unless File.exist?(path)
   rows = JSON.parse(File.read(path)).map { |r| r.transform_keys(&:to_sym) }
 

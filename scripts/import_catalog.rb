@@ -4,14 +4,14 @@
 #
 # Idempotent: upserts by slug. Usage:
 #   DB_URL="..." RBENV_VERSION=3.4.1 bundle exec ruby scripts/import_catalog.rb [path]
-# Default path: scripts/catalog.json
+# Default path: scripts/data/catalog.json
 require 'bundler/setup'
 Bundler.require(:default)
 require 'json'
 require './src/app'
 App.load!
 
-path = ARGV[0] || File.join(App.root, 'scripts', 'catalog.json')
+path = ARGV[0] || File.join(App.root, 'scripts', 'data', 'catalog.json')
 abort "Catalog file not found: #{path}" unless File.exist?(path)
 
 rows = JSON.parse(File.read(path))

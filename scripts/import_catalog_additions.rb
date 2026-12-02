@@ -1,5 +1,5 @@
 #!/usr/bin/env ruby
-# Add the catalogue additions in scripts/catalog-additions.json:
+# Add the catalogue additions in scripts/data/catalog-additions.json:
 #   - the "Combo Sets" category (1BHK / 2BHK packages)
 #   - MBM India's BIFMA-certified chair range (from MBM's product brochure)
 #   - the 1BHK and 2BHK combo-set products
@@ -20,7 +20,7 @@ App.load!
 CONTENT = %i[name category short_description description seating].freeze
 JSONB   = %i[images badges specs].freeze
 
-doc = JSON.parse(File.read(File.join(App.root, 'scripts', 'catalog-additions.json')), symbolize_names: true)
+doc = JSON.parse(File.read(File.join(App.root, 'scripts', 'data', 'catalog-additions.json')), symbolize_names: true)
 
 doc[:categories].each do |c|
   App::Models::Category.first(slug: c[:slug]) || App::Models::Category.create(c.merge(active: true))
