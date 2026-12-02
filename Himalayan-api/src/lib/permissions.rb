@@ -42,7 +42,6 @@ module App
       { key: 'locations',    label: 'Locations',    group: 'Content', actions: CRUD },
       { key: 'seo',          label: 'SEO',          group: 'Content', actions: CRUD },
       { key: 'leads',        label: 'Leads',        group: 'Commerce', actions: CRUD_EX },
-      { key: 'chats',        label: 'AI Chats',     group: 'Commerce', actions: %w[view delete export] },
       { key: 'orders',       label: 'Orders',       group: 'Commerce', actions: CRUD_EX },
       { key: 'customers',    label: 'Customers',    group: 'Commerce', actions: CRUD_EX },
       { key: 'users',        label: 'User Management', group: 'Administration', actions: CRUD, restricted: true },

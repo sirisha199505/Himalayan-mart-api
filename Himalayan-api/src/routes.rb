@@ -81,10 +81,6 @@ class App::Routes < Roda
         end
       end
 
-      # AI-chat transcripts from the storefront's chat server (shared key,
-      # checked in the service — not a shopper or staff token).
-      r.post('chat-log') { ChatLogs[r].record }
-
       # Checkout — signed-in shoppers, online payment via Razorpay.
       r.on 'checkout' do
         r.post('create-order') { Checkout[r].create_order }
@@ -147,7 +143,6 @@ class App::Routes < Roda
           guarded_crud('seo', Seos, r)
         end
         r.on('leads')         { guarded_crud('leads', Leads, r) }
-        r.on('chats')         { guarded_crud('chats', ChatLogs, r, only: 'RLD') }
         r.on('orders')        { guarded_crud('orders', Orders, r) }
         r.on('customers')     { guarded_crud('customers', Customers, r) }
 
